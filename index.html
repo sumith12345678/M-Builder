@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>M builders — Bespoke Villas &amp; Contemporary Architecture</title>
+  <meta name="description" content="M Builders crafts bespoke luxury villas and contemporary architecture in Kozhikode, Kerala since 2007. Site evaluation, architectural design, construction management, and interior design.">
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
+  <link rel="icon" href="favicon/favicon.ico" sizes="any">
+  <link rel="manifest" href="favicon/site.webmanifest">
+  <link rel="preload" as="image" href="images/hero-1.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-logo-badge">
+        <img src="logo/01.png" alt="M Builders Logo">
+      </div>
+      <!-- <div class="preloader-brand">M BUILDERS</div> -->
+      <div class="preloader-line"><span></span></div>
+    </div>
+  </div>
+
+  <!-- Sticky Pure White Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-lockup" aria-label="M Builders Home">
+        <span class="logo-crest">
+          <img src="logo/01.png" alt="M Builders Architecture Logo">
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">M BUILDERS</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link active">Home</a></li>
+          <li><a href="about.html" class="nav-link">About Us</a></li>
+          <li class="nav-dropdown">
+            <a href="projects.html" class="nav-link nav-dropdown-toggle">
+              Projects
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </a>
+            <ul class="dropdown-menu">
+              <li><a href="villas.html">Villa Projects</a></li>
+              <li><a href="projects.html#commercial">Commercial Buildings</a></li>
+              <li><a href="projects.html">All Projects</a></li>
+            </ul>
+          </li>
+          <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <div class="header-socials" aria-label="Social Media">
+          <a href="https://www.instagram.com/m_buildersllp/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="https://www.facebook.com/people/M-builders/61557418026348/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="https://twitter.com/Mbuilders15700?t=OErXeceKv5DrNCJK2OrCwA&s=09" target="_blank" rel="noopener noreferrer" aria-label="X / Twitter">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4l16 16M20 4L4 20"/></svg>
+          </a>
+          <a href="https://www.youtube.com/@Mbuilders-bn9co" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="4"/><polygon points="10 9 15 12 10 15 10 9" fill="currentColor" stroke="none"/></svg>
+          </a>
+        </div>
+        <a href="projects.html" class="btn-outline-gold header-cta">
+          Discover More
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer-backdrop" id="mobileDrawerBackdrop"></div>
+    <div class="mobile-drawer-panel">
+      <div class="mobile-drawer-head">
+        <a href="index.html" class="brand-lockup">
+          <span class="logo-crest"><img src="logo/01.png" alt="M Builders Logo"></span>
+          <span class="brand-text"><span class="brand-name">M BUILDERS</span><span class="brand-sub">Est. 2007 · Kozhikode</span></span>
+        </a>
+        <button class="mobile-close-btn" id="mobileCloseBtn" aria-label="Close Menu">&times;</button>
+      </div>
+      <ul class="mobile-nav-list">
+        <li><a href="index.html" class="mobile-nav-link">Home</a></li>
+        <li><a href="about.html" class="mobile-nav-link">About Us</a></li>
+        <li><a href="projects.html" class="mobile-nav-link">Projects</a></li>
+        <li><a href="gallery.html" class="mobile-nav-link">Gallery</a></li>
+        <li><a href="contact.html" class="mobile-nav-link">Contact</a></li>
+      </ul>
+      <div class="mobile-drawer-footer">
+        <p class="mobile-contact-line">Calicut 673014, Kerala · +91 99610 99200</p>
+        <div class="mobile-socials" aria-label="Social Media">
+          <a href="https://www.instagram.com/m_buildersllp/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="https://www.facebook.com/profile.php?id=61557418026348" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="https://twitter.com/Mbuilders15700?t=OErXeceKv5DrNCJK2OrCwA&s=09" target="_blank" rel="noopener noreferrer" aria-label="X / Twitter">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4l16 16M20 4L4 20"/></svg>
+          </a>
+          <a href="https://www.youtube.com/@Mbuilders-bn9co" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="4"/><polygon points="10 9 15 12 10 15 10 9" fill="currentColor" stroke="none"/></svg>
+          </a>
+        </div>
+        <a href="contact.html" class="btn-solid-dark mobile-cta">Schedule a Consultation</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- Slanted Multi-Image Architectural Hero Banner (Pure White Theme) -->
+    <section class="hero-section slant-hero-section" id="home" aria-label="Featured Architectural Showcase">
+      <div class="hero-frame">
+        <div class="hero-slider slant-hero-slider" id="heroSlider">
+
+          <!-- Left Vertical Numbered Bullets (01-04) -->
+          <div class="rev-bullets slant-bullets" role="tablist" aria-label="Banner Slides">
+            <button class="rev-bullet active" data-target="0" role="tab" aria-selected="true" aria-label="Slide 01">
+              <span class="bl"></span><span class="blCount">01</span>
+            </button>
+            <button class="rev-bullet" data-target="1" role="tab" aria-selected="false" aria-label="Slide 02">
+              <span class="bl"></span><span class="blCount">02</span>
+            </button>
+            <button class="rev-bullet" data-target="2" role="tab" aria-selected="false" aria-label="Slide 03">
+              <span class="bl"></span><span class="blCount">03</span>
+            </button>
+            <button class="rev-bullet" data-target="3" role="tab" aria-selected="false" aria-label="Slide 04">
+              <span class="bl"></span><span class="blCount">04</span>
+            </button>
+          </div>
+
+          <!-- Slide 01: Every Dream Begins With a Beautiful Home -->
+          <article class="hero-slide slant-slide active" data-slide="0">
+            <div class="slant-panels-stage" aria-hidden="true">
+              <div class="slant-slot slot-1"><div class="slant-panel"><img src="images/villa-5.jpg" alt=""></div></div>
+              <div class="slant-slot slot-2"><div class="slant-panel"><img src="images/hero-1.jpg" alt=""></div></div>
+              <div class="slant-slot slot-3"><div class="slant-panel"><img src="images/villa-6.jpg" alt=""></div></div>
+              <div class="slant-slot slot-4"><div class="slant-panel"><img src="images/hero-2.jpg" alt=""></div></div>
+              <div class="slant-slot slot-5"><div class="slant-panel"><img src="images/about-villa.jpg" alt=""></div></div>
+              <div class="slant-slot slot-6"><div class="slant-panel"><img src="images/hero-4.jpg" alt=""></div></div>
+              <div class="slant-slot slot-7"><div class="slant-panel"><img src="images/hero-3.jpg" alt=""></div></div>
+            </div>
+            <div class="hero-content slant-content container">
+              <div class="hero-eyebrow-wrap">
+                <span class="hero-eyebrow">Every Dream</span>
+              </div>
+              <h1 class="hero-title slant-title">
+                <span class="title-mask"><span class="title-line line-top">Begins With a</span></span>
+                <span class="slant-line-two-wrap">
+                  <span class="slant-gold-bar" aria-hidden="true"></span>
+                  <span class="title-mask"><span class="title-line line-bottom">Beautiful Home</span></span>
+                </span>
+              </h1>
+              <div class="hero-cta-row">
+        <a href="projects.html" class="slant-discover-btn">
+                  Discover More
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Slide 02: Complete Full-Bleed Image (Horizontal Wipe Transition) -->
+          <article class="hero-slide full-slide trans-wipe" data-slide="1">
+            <div class="hero-bg" style="background-image: url('images/house.png');"></div>
+            <div class="hero-scrim"></div>
+            <div class="hero-content container">
+              <div class="hero-eyebrow-wrap">
+                <span class="hero-eyebrow">Elegance That</span>
+              </div>
+              <h2 class="hero-title">
+                <span class="title-mask"><span class="title-line line-top">Goes Beyond</span></span>
+                <span class="title-split-row">
+                  <span class="gold-accent-bar" aria-hidden="true"></span>
+                  <span class="title-mask"><span class="title-line line-bottom">Expectations</span></span>
+                </span>
+              </h2>
+              <div class="hero-cta-row">
+        <a href="projects.html" class="chmk-btn">
+                  Discover More
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Slide 03: Complete Full-Bleed Image (Vertical Page-Scroll Up Transition) -->
+          <article class="hero-slide full-slide trans-scrollup" data-slide="2">
+            <div class="hero-bg" style="background-image: url('images/banner-slide-3.jpg');"></div>
+            <div class="hero-scrim"></div>
+            <div class="hero-content container">
+              <div class="hero-eyebrow-wrap">
+                <span class="hero-eyebrow">Beauty</span>
+              </div>
+              <h2 class="hero-title">
+                <span class="title-mask"><span class="title-line line-top">In Every</span></span>
+                <span class="title-split-row">
+                  <span class="gold-accent-bar" aria-hidden="true"></span>
+                  <span class="title-mask"><span class="title-line line-bottom">Detail</span></span>
+                </span>
+              </h2>
+              <div class="hero-cta-row">
+        <a href="villas.html" class="chmk-btn">
+                  Discover More
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Slide 04: Complete Full-Bleed Image (Diagonal Zoom-Split Transition) -->
+          <article class="hero-slide full-slide trans-zoomsplit" data-slide="3">
+            <div class="hero-bg" style="background-image: url('images/banner-slide-4.jpg');"></div>
+            <div class="hero-scrim"></div>
+            <div class="hero-content container">
+              <div class="hero-eyebrow-wrap">
+                <span class="hero-eyebrow">Your Space</span>
+              </div>
+              <h2 class="hero-title">
+                <span class="title-mask"><span class="title-line line-top">Your Style</span></span>
+                <span class="title-split-row">
+                  <span class="gold-accent-bar" aria-hidden="true"></span>
+                  <span class="title-mask"><span class="title-line line-bottom">Your Story</span></span>
+                </span>
+              </h2>
+              <div class="hero-cta-row">
+        <a href="projects.html" class="chmk-btn">
+                  Discover More
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Bottom-Right Pure White Twin Arrow Controls -->
+          <div class="rev-arrows slant-arrows">
+            <button class="rev-arrow-btn" id="heroPrev" aria-label="Previous Slide">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            </button>
+            <button class="rev-arrow-btn" id="heroNext" aria-label="Next Slide">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+
+        </div>
+
+        <!-- Architectural Framed Tagline Below Banner -->
+        <div class="slant-hero-tagline-wrap">
+          <div class="slant-hero-tagline">
+            <span class="tagline-corner tl" aria-hidden="true"></span>
+            <span class="tagline-corner tr" aria-hidden="true"></span>
+            <span class="tagline-corner bl" aria-hidden="true"></span>
+            <span class="tagline-corner br" aria-hidden="true"></span>
+
+            <div class="tagline-triad">
+              <span class="tagline-rule" aria-hidden="true"></span>
+              <span class="tagline-pillar">Dream It.</span>
+              <span class="tagline-diamond" aria-hidden="true"></span>
+              <span class="tagline-pillar tagline-pillar-accent">Design It.</span>
+              <span class="tagline-diamond" aria-hidden="true"></span>
+              <span class="tagline-pillar">Live It.</span>
+              <span class="tagline-rule" aria-hidden="true"></span>
+            </div>
+
+            <p class="tagline-promise">
+              Where Your <em>Dream Home</em> Becomes Reality
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Client Trust Strip -->
+    <section class="trust-strip-section" aria-label="Client Guarantees">
+      <div class="container">
+        <div class="trust-strip-grid">
+          <div class="trust-pill">
+            <span class="trust-pill-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+            <div><strong>Transparent Cost</strong><span>Fixed Sq. Ft. Estimates</span></div>
+          </div>
+          <div class="trust-pill">
+            <span class="trust-pill-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+            <div><strong>On-Time Handover</strong><span>Milestone Schedule</span></div>
+          </div>
+          <div class="trust-pill">
+            <span class="trust-pill-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+            <div><strong>Bank Loan Ready</strong><span>Full Legal &amp; Plan Support</span></div>
+          </div>
+          <div class="trust-pill">
+            <span class="trust-pill-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15 8.5 22 9.3 17 14 18.2 21 12 17.5 5.8 21 7 14 2 9.3 9 8.5 12 2"/></svg></span>
+            <div><strong>Vastu &amp; Daylight</strong><span>Climate-Smart Design</span></div>
+          </div>
+          <div class="trust-pill">
+            <span class="trust-pill-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <div><strong>Calicut Studio</strong><span>HiLite Business Park</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What we do (Exact Services from mbuilder.in) -->
+    <section class="section services-section" id="services">
+      <div class="container">
+        <div class="section-header centered reveal-up">
+          <span class="section-kicker">What we do</span>
+          <h2 class="section-title">We Make All Stylish, Modern and Comfortable Villas For You</h2>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card reveal-up" style="--delay: 0.05s;">
+            <div class="service-card-top">
+              <span class="service-icon"><svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="6" width="24" height="20" rx="1"/><path d="M4 13h14v13M18 19h10M11 6v7"/><circle cx="23" cy="11" r="2"/></svg></span>
+              <span class="service-num">01</span>
+            </div>
+            <h3>Site Evaluation and Planning</h3>
+            <p>We assist you in selecting the perfect location for your villa and guide you through the initial planning stages.</p>
+            <a href="contact.html" class="service-link">Contact Now <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          </article>
+
+          <article class="service-card reveal-up" style="--delay: 0.1s;">
+            <div class="service-card-top">
+              <span class="service-icon"><svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 27L16 5l11 22H5z"/><path d="M10 27v-7h12v7M16 5v15"/></svg></span>
+              <span class="service-num">02</span>
+            </div>
+            <h3>Architectural Design</h3>
+            <p>Our architects create a design that reflects your personal style, maximizes functionality, and seamlessly integrates with the surrounding environment.</p>
+            <a href="contact.html" class="service-link">Contact Now <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          </article>
+
+          <article class="service-card reveal-up" style="--delay: 0.15s;">
+            <div class="service-card-top">
+              <span class="service-icon"><svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 26h20M8 26V12l8-6 8 6v14"/><path d="M13 26v-6h6v6M12 15h8"/></svg></span>
+              <span class="service-num">03</span>
+            </div>
+            <h3>Construction Management</h3>
+            <p>Our experienced team oversees every aspect of the construction process, ensuring adherence to the highest quality standards and timely completion.</p>
+            <a href="contact.html" class="service-link">Contact Now <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          </article>
+
+          <article class="service-card reveal-up" style="--delay: 0.2s;">
+            <div class="service-card-top">
+              <span class="service-icon"><svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="6" width="22" height="14" rx="1"/><path d="M9 26h14M16 20v6M10 11h12M10 15h7"/></svg></span>
+              <span class="service-num">04</span>
+            </div>
+            <h3>Interior Design</h3>
+            <p>We can partner with you to create a cohesive interior design that complements the overall aesthetic of your villa.</p>
+            <a href="contact.html" class="service-link">Contact Now <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          </article>
+        </div>
+
+        <div class="section-note reveal-up">
+          <p>Ready to buy your dream villa? <a href="contact.html" class="inline-gold-link">Contact Now &rarr;</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Organic Unordered Staggered Masonry Collage (After What We Do) -->
+    <section class="section scatter-section" id="studio-collage" aria-label="Architectural Moments Collage">
+      <div class="container">
+        <div class="scatter-header reveal-up">
+          <div>
+            <span class="section-kicker">Visual Perspectives</span>
+            <h2 class="section-title">Crafted From Sketch to Sanctuary</h2>
+          </div>
+          <a href="gallery.html" class="showcase-all-btn">
+            Full Gallery
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+
+        <div class="scatter-board" id="scatterBoard">
+          <div class="scatter-col col-1">
+            <button type="button" class="scatter-card sc-md reveal-up" style="--rot: -1.1deg;" aria-label="View The Veranda Villa">
+              <img src="images/hero-1.jpg" alt="The Veranda Villa — Kozhikode" loading="lazy" decoding="async">
+              <span class="scatter-top-tag"><em>Kozhikode</em><strong>Veranda Villa</strong></span>
+            </button>
+            <button type="button" class="scatter-card sc-sm reveal-up" style="--rot: 0.9deg;" aria-label="View Courtyard Haven">
+              <img src="images/hero-2.jpg" alt="Courtyard Haven — Chevayur" loading="lazy" decoding="async">
+              <span class="scatter-top-tag"><em>Chevayur</em><strong>Courtyard Haven</strong></span>
+            </button>
+          </div>
+
+          <div class="scatter-col col-2">
+            <button type="button" class="scatter-card sc-sm reveal-up" style="--rot: 1.1deg;" aria-label="View Timber Terrace">
+              <img src="images/banner-slide-3.jpg" alt="Timber Terrace — Calicut" loading="lazy" decoding="async">
+              <span class="scatter-top-tag"><em>Calicut</em><strong>Timber Terrace</strong></span>
+            </button>
+            <button type="button" class="scatter-card sc-lg reveal-up" style="--rot: -1deg;" aria-label="View Open Pavilion">
+              <img src="images/banner-slide-2.jpg" alt="Open Pavilion — Custom Build" loading="lazy" decoding="async">
+              <span class="scatter-top-tag"><em>Bespoke</em><strong>Open Pavilion</strong></span>
+            </button>
+          </div>
+
+          <div class="scatter-col col-3">
+            <button type="button" class="scatter-card sc-lg reveal-up" style="--rot: -0.9deg;" aria-label="View Teak Courtyard">
+              <img src="images/about-villa.jpg" alt="Teak Courtyard — HiLite District" loading="lazy" decoding="async">
+              <span class="scatter-top-tag"><em>HiLite</em><strong>Teak Courtyard</strong></span>
+            </button>
+            <button type="button" class="scatter-card sc-sm reveal-up" style="--rot: 1deg;" aria-label="View Site Progress">
+              <img src="images/ongoing-1.jpg" alt="Ongoing Site Framing — Cherooppa" loading="lazy" decoding="async">
+              <span class="scatter-top-tag"><em>Cherooppa</em><strong>Site Progress</strong></span>
+            </button>
+          </div>
+
+          <div class="scatter-col col-4">
+            <button type="button" class="scatter-card sc-sm reveal-up" style="--rot: 1.2deg;" aria-label="View Laterite Ridge">
+              <img src="images/villa-5.jpg" alt="Laterite Ridge — Kovoor" loading="lazy" decoding="async">
+              <span class="scatter-top-tag"><em>Kovoor</em><strong>Laterite Ridge</strong></span>
+            </button>
+            <button type="button" class="scatter-card sc-md reveal-up" style="--rot: -1deg;" aria-label="View Atrium Living">
+              <img src="images/hero-3.jpg" alt="Atrium Residence — Malaparamba" loading="lazy" decoding="async">
+              <span class="scatter-top-tag"><em>Malaparamba</em><strong>Atrium Living</strong></span>
+            </button>
+          </div>
+
+          <div class="scatter-col col-5">
+            <button type="button" class="scatter-card sc-md reveal-up" style="--rot: -1.1deg;" aria-label="View Minimalist Dusk">
+              <img src="images/banner-slide-4.jpg" alt="Minimalist Dusk — Calicut" loading="lazy" decoding="async">
+              <span class="scatter-top-tag"><em>Architecture</em><strong>Minimalist Dusk</strong></span>
+            </button>
+            <button type="button" class="scatter-card sc-sm reveal-up" style="--rot: 0.9deg;" aria-label="View Exquisite Villas Atholi">
+              <img src="images/villa-6.jpg" alt="Exquisite Villas — Atholi" loading="lazy" decoding="async">
+              <span class="scatter-top-tag"><em>Atholi</em><strong>Exquisite Villas</strong></span>
+            </button>
+          </div>
+
+          <div class="scatter-col col-6">
+            <button type="button" class="scatter-card sc-sm reveal-up" style="--rot: 1deg;" aria-label="View Horizon Villa">
+              <img src="images/hero-4.jpg" alt="Horizon Villa — Pantheerankavu" loading="lazy" decoding="async">
+              <span class="scatter-top-tag"><em>Pantheerankavu</em><strong>Horizon Villa</strong></span>
+            </button>
+            <button type="button" class="scatter-card sc-md reveal-up" style="--rot: -0.9deg;" aria-label="View Aurum Arcade">
+              <img src="images/project-commercial.jpg" alt="Aurum Commercial Arcade — Calicut" loading="lazy" decoding="async">
+              <span class="scatter-top-tag"><em>Commercial</em><strong>Aurum Arcade</strong></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Homeowners Trust M Builders -->
+    <section class="section why-section" id="why-us">
+      <div class="container">
+        <div class="section-header centered reveal-up">
+          <span class="section-kicker">Client Focus</span>
+          <h2 class="section-title">Why Clients Choose M Builders</h2>
+          <p class="section-lead">Built around transparent engineering, predictable square-foot budgets, and direct accountability.</p>
+        </div>
+
+        <div class="why-grid">
+          <article class="why-card reveal-up"><span class="why-badge">01</span><h3>Clear Sq. Ft. Pricing</h3><p>Itemized material specs and stage-wise payment milestones with zero hidden escalations.</p></article>
+          <article class="why-card reveal-up"><span class="why-badge">02</span><h3>Monsoon-Ready Architecture</h3><p>Deep overhangs, waterproofing, and cross-ventilation engineered for Kerala&rsquo;s tropical climate.</p></article>
+          <article class="why-card reveal-up"><span class="why-badge">03</span><h3>Bank Loan &amp; Permits</h3><p>Complete documentation support for municipal permits and bank housing loans.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Project Showcase (4-in-a-Row Text-Free Animated Gallery) -->
+    <section class="section showcase-section" id="projects">
+      <div class="container">
+        <div class="showcase-header reveal-up">
+          <div class="showcase-header-copy">
+            <span class="section-kicker">Our Project</span>
+            <h2 class="section-title">We Make For You All Stylish, Modern and Comfortable Design.</h2>
+          </div>
+
+          <div class="showcase-controls">
+            <a href="villas.html" class="showcase-all-btn">
+              View All Villas
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="showcase-grid" id="homeShowcaseGrid">
+          <!-- Card 01 -->
+          <article class="showcase-card reveal-up" style="--stagger: 0;">
+            <a href="details.html?id=courtyard-sanctuary" class="showcase-card-link" aria-label="The Courtyard Sanctuary">
+              <div class="showcase-media">
+                <img src="images/hero-1.jpg" alt="The Courtyard Sanctuary" loading="lazy" decoding="async">
+                <span class="showcase-sheen" aria-hidden="true"></span>
+                <span class="showcase-spotlight" aria-hidden="true"></span>
+                <span class="showcase-corners" aria-hidden="true"></span>
+                <span class="showcase-bottom-bar" aria-hidden="true"></span>
+                <div class="showcase-arrow-circle" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                </div>
+              </div>
+            </a>
+          </article>
+
+          <!-- Card 02 -->
+          <article class="showcase-card reveal-up" style="--stagger: 1;">
+            <a href="details.html?id=exquisite-villas-atholi" class="showcase-card-link" aria-label="Exquisite Villas — Atholi">
+              <div class="showcase-media">
+                <img src="images/villa-6.jpg" alt="Exquisite Villas — Atholi" loading="lazy" decoding="async">
+                <span class="showcase-sheen" aria-hidden="true"></span>
+                <span class="showcase-spotlight" aria-hidden="true"></span>
+                <span class="showcase-corners" aria-hidden="true"></span>
+                <span class="showcase-bottom-bar" aria-hidden="true"></span>
+                <div class="showcase-arrow-circle" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                </div>
+              </div>
+            </a>
+          </article>
+
+          <!-- Card 03 -->
+          <article class="showcase-card reveal-up" style="--stagger: 2;">
+            <a href="details.html?id=cherooppa-villa-project" class="showcase-card-link" aria-label="Cherooppa Villa Project">
+              <div class="showcase-media">
+                <img src="images/hero-2.jpg" alt="Cherooppa Villa Project" loading="lazy" decoding="async">
+                <span class="showcase-sheen" aria-hidden="true"></span>
+                <span class="showcase-spotlight" aria-hidden="true"></span>
+                <span class="showcase-corners" aria-hidden="true"></span>
+                <span class="showcase-bottom-bar" aria-hidden="true"></span>
+                <div class="showcase-arrow-circle" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                </div>
+              </div>
+            </a>
+          </article>
+
+          <!-- Card 04 -->
+          <article class="showcase-card reveal-up" style="--stagger: 3;">
+            <a href="projects.html#commercial" class="showcase-card-link" aria-label="Exquisite Commercial Building">
+              <div class="showcase-media">
+                <img src="images/project-commercial.jpg" alt="Exquisite Commercial Building" loading="lazy" decoding="async">
+                <span class="showcase-sheen" aria-hidden="true"></span>
+                <span class="showcase-spotlight" aria-hidden="true"></span>
+                <span class="showcase-corners" aria-hidden="true"></span>
+                <span class="showcase-bottom-bar" aria-hidden="true"></span>
+                <div class="showcase-arrow-circle" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                </div>
+              </div>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Villa Packages & Square-Foot Guide -->
+    <section class="section packages-section" id="packages">
+      <div class="container">
+        <div class="section-header centered reveal-up">
+          <span class="section-kicker">Square-Foot Guide</span>
+          <h2 class="section-title">Villa Categories &amp; Floor Plan Tiers</h2>
+          <p class="section-lead">Explore finalised plans tailored to your plot area and budget.</p>
+        </div>
+
+        <div class="packages-grid">
+          <article class="package-card reveal-up">
+            <span class="package-tier">Compact Villa Series</span>
+            <h3>Smart Community Homes</h3>
+            <div class="package-sqft">550 &ndash; 1,000 Sq. Ft.</div>
+            <ul class="package-list">
+              <li>2 BHK &amp; 3 BHK Ground-Floor Plans</li>
+              <li>3.5 to 5 Cent Individual Plots</li>
+              <li>Bank Loan Assistance Supported</li>
+            </ul>
+            <a href="details.html?id=exquisite-villas-atholi" class="btn-outline-gold" style="justify-content:center;">Inspect Sample Plan</a>
+          </article>
+
+          <article class="package-card featured reveal-up">
+            <span class="package-tier">Most Popular</span>
+            <h3>Contemporary Family Villa</h3>
+            <div class="package-sqft">1,800 &ndash; 3,650 Sq. Ft.</div>
+            <ul class="package-list">
+              <li>3 BHK &amp; 4 BHK + Upper Family Lounge</li>
+              <li>Custom 3D Elevation &amp; Vastu Blueprint</li>
+              <li>Live Site Photo &amp; Video Progress Updates</li>
+            </ul>
+            <a href="details.html?id=malabar-courtyard-villa" class="btn-solid-dark" style="justify-content:center;">Inspect Floor Plan</a>
+          </article>
+
+          <article class="package-card reveal-up">
+            <span class="package-tier">Signature Luxury</span>
+            <h3>Bespoke Courtyard Estate</h3>
+            <div class="package-sqft">4,000 &ndash; 5,500+ Sq. Ft.</div>
+            <ul class="package-list">
+              <li>4 BHK &amp; 5 BHK Ensuite + Study</li>
+              <li>Double-Height Living &amp; Water Court</li>
+              <li>Travertine, Teak &amp; Custom Interiors</li>
+            </ul>
+            <a href="details.html?id=courtyard-sanctuary" class="btn-outline-gold" style="justify-content:center;">Inspect Signature Estate</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Testimonials (Exact copy from mbuilder.in) -->
+    <section class="section testimonials-section" id="testimonials" style="background: var(--bg-pure);">
+      <div class="container">
+        <div class="testimonials-top reveal-up">
+          <div>
+            <span class="section-kicker">Client Voices</span>
+            <h2 class="section-title">Our Testimonials</h2>
+            <p class="section-lead">We Make For You All Stylish, Modern and Comfortable Design.</p>
+          </div>
+          <div class="testimonial-arrows">
+            <button class="circle-arrow-btn" id="testPrev" aria-label="Previous Testimonial"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="15 18 9 12 15 6"/></svg></button>
+            <button class="circle-arrow-btn" id="testNext" aria-label="Next Testimonial"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="9 18 15 12 9 6"/></svg></button>
+          </div>
+        </div>
+
+        <div class="testimonials-viewport reveal-up">
+          <div class="testimonials-track" id="testimonialsTrack">
+            <article class="testimonial-card">
+              <div class="quote-mark" aria-hidden="true">&ldquo;</div>
+              <p class="testimonial-text">We entrusted M Builders with our dream villa in 2010, and their experience truly shone through. From the initial architectural design to the final touches, they delivered a masterpiece that has exceeded our expectations for over a decade.</p>
+              <div class="testimonial-author"><div class="author-badge">SP</div><div><h4>Shamsudheen Perinthalmanna</h4><span>Advocate</span></div></div>
+            </article>
+            <article class="testimonial-card">
+              <div class="quote-mark" aria-hidden="true">&ldquo;</div>
+              <p class="testimonial-text">M Builders listened to our vision and translated it into a stunning reality. Their dedication to open communication and top-notch craftsmanship made the entire villa development process a smooth and enjoyable experience.</p>
+              <div class="testimonial-author"><div class="author-badge">SM</div><div><h4>Mr. &amp; Mrs. Satheesh Menon, Kozhikode</h4><span>Doctor</span></div></div>
+            </article>
+            <article class="testimonial-card">
+              <div class="quote-mark" aria-hidden="true">&ldquo;</div>
+              <p class="testimonial-text">The quality of construction and the innovative design elements in our M Builders villa are truly unmatched. We feel a sense of pride every time we step inside, knowing it reflects our unique style and is built to last.</p>
+              <div class="testimonial-author"><div class="author-badge">MS</div><div><h4>Muhammed Shareef TP</h4><span>IT Professional, Thrissur</span></div></div>
+            </article>
+          </div>
+        </div>
+
+        <div class="testimonial-dots" id="testimonialDots" role="tablist" aria-label="Testimonial slides">
+          <button class="dot active" data-test-dot="0" aria-label="Testimonial 1"></button>
+          <button class="dot" data-test-dot="1" aria-label="Testimonial 2"></button>
+          <button class="dot" data-test-dot="2" aria-label="Testimonial 3"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Real Kerala Map Section: Visit Us at HiLite Business Park, Kozhikode -->
+    <section class="section contact-section" style="background: var(--bg-soft); border-top: 1px solid var(--border-hairline);">
+      <div class="container">
+        <div class="section-header centered reveal-up">
+          <span class="section-kicker">Kerala Presence</span>
+          <h2 class="section-title">Visit Us at HiLite Business Park, Kozhikode</h2>
+          <p class="section-lead">Serving clients across Kerala from our Calicut headquarters.</p>
+        </div>
+
+        <div class="contact-grid" style="align-items: center;">
+          <div class="kerala-map-card reveal-up">
+            <div class="kerala-map-header">
+              <div>
+                <strong style="display:block; font-size:0.95rem;">Real Kerala Geographic Map</strong>
+                <span style="font-size:0.78rem; color:var(--ink-muted);">6th Floor, Business Park, HiLite Business Park, Calicut 673014</span>
+              </div>
+              <span class="live-pin-status"><span class="live-dot"></span> Kozhikode HQ</span>
+            </div>
+
+            <div class="kerala-map-stage">
+              <img class="kerala-map-svg" src="images/kerala-exact-map.png" alt="Real 14-District Kerala Map showing HiLite Business Park, Kozhikode" decoding="async">
+              <div class="kozhikode-pin-anchor" title="M Builders — HiLite Business Park, Kozhikode">
+                <span class="pin-pulse-ring"></span>
+                <span class="pin-pulse-ring ring-2"></span>
+                <span class="pin-marker" aria-hidden="true"></span>
+                <div class="pin-callout">
+                  <strong>Kozhikode &middot; HiLite Business Park</strong>
+                  <span>6th Floor, Calicut 673014</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="reveal-up" style="--delay: 0.08s;">
+            <div class="contact-cards" style="margin-top:0;">
+              <div class="contact-detail-card" style="background:var(--bg-pure);">
+                <span class="contact-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+                <div><span class="detail-label">Headquarters</span><p>M Builders, 6th Floor, Business Park, HiLite Business Park, Calicut 673014, Kerala</p></div>
+              </div>
+              <div class="contact-detail-card" style="background:var(--bg-pure);">
+                <span class="contact-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+                <div><span class="detail-label">Direct Telephone</span><p><a href="tel:+919961099200">+91 99610 99200</a> &nbsp;/&nbsp; <a href="tel:+917510292979">+91 75102 92979</a></p></div>
+              </div>
+              <div class="contact-detail-card" style="background:var(--bg-pure);">
+                <span class="contact-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
+                <div><span class="detail-label">E-Mail</span><p><a href="mailto:info@mbuilders.in">info@mbuilders.in</a></p></div>
+              </div>
+            </div>
+            <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:24px;">
+              <a href="contact.html#route-map" class="btn-solid-dark">Open Google Route Map</a>
+              <a href="ongoing-works.html" class="btn-outline-gold">View Ongoing Works</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pure White Architectural Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <a href="index.html" class="footer-logo-wrap" aria-label="M Builders Home">
+          <img src="logo/01.png" alt="M Builders Architecture Logo">
+          <span class="footer-logo-rule" aria-hidden="true"></span>
+        </a>
+
+        <ul class="footer-social-links">
+          <li>
+            <a href="https://www.facebook.com/profile.php?id=61557418026348" target="_blank" rel="noopener noreferrer">
+              <svg class="soc-fb" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M15 3h-3a5 5 0 0 0-5 5v3H4v4h3v7h4v-7h3l1-4h-4V8a1 1 0 0 1 1-1h3V3z"/></svg>
+              FaceBook
+            </a>
+          </li>
+          <li>
+            <a href="https://www.instagram.com/m_buildersllp" target="_blank" rel="noopener noreferrer">
+              <svg class="soc-ig" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              Instagram
+            </a>
+          </li>
+          <li>
+            <a href="https://twitter.com/Mbuilders15700?t=OErXeceKv5DrNCJK2OrCwA&s=09" target="_blank" rel="noopener noreferrer">
+              <svg class="soc-tw" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53A4.48 4.48 0 0 0 12 8.5v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+              Twitter
+            </a>
+          </li>
+          <li>
+            <a href="https://www.youtube.com/@Mbuilders-bn9co" target="_blank" rel="noopener noreferrer">
+              <svg class="soc-yt" viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.94 2C5.12 20 12 20 12 20s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg>
+              Youtube
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="footer-grid">
+        <div class="footer-col">
+          <p>
+            Our commitment to quality, innovation, and exceptional customer service remains at the forefront of everything we do. We are dedicated to transforming your dream villa into a reality, exceeding expectations at every turn.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Helpful Link</h4>
+          <ul class="footer-links-two-col">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <dl class="footer-contact-list">
+            <div>
+              <dt>Address</dt>
+              <dd class="colon" aria-hidden="true">:</dd>
+              <dd>M builders,6th floor, Business Park, Hilite business park, Calicut 673014, Kerala</dd>
+            </div>
+            <div>
+              <dt>Telephone</dt>
+              <dd class="colon" aria-hidden="true">:</dd>
+              <dd><a href="tel:+919961099200">9961099200</a>, <a href="tel:+917510292979">7510292979</a></dd>
+            </div>
+            <div>
+              <dt>E-mail</dt>
+              <dd class="colon" aria-hidden="true">:</dd>
+              <dd><a href="mailto:info@mbuilders.in" class="email-underline">info@mbuilders.in</a></dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 <a href="index.html">M builders</a>. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://api.whatsapp.com/send?phone=+919961099200" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12.03 2a10 10 0 0 0-8.62 15.05L2 22l5.12-1.34A10 10 0 1 0 12.03 2zm5.82 14.18c-.25.7-1.43 1.34-1.97 1.42-.52.08-1.18.11-1.91-.12-.44-.14-1.01-.33-1.74-.64-3.07-1.32-5.07-4.43-5.22-4.63-.15-.21-1.25-1.66-1.25-3.17s.79-2.25 1.07-2.56c.28-.31.61-.39.81-.39h.58c.19 0 .44-.07.69.53.25.6.86 2.1.94 2.25.08.15.13.33.03.54-.1.2-.15.33-.3.5-.15.18-.32.4-.46.53-.15.15-.31.32-.13.62.18.3.79 1.3 1.7 2.11 1.17 1.04 2.16 1.36 2.46 1.51.3.15.48.13.66-.08.18-.21.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.76.83 2.06.98.3.15.5.23.58.35.08.13.08.73-.17 1.43z"/></svg>
+  </a>
+
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <svg class="progress-ring" viewBox="0 0 48 48" width="48" height="48">
+      <circle class="progress-ring-bg" cx="24" cy="24" r="21" />
+      <circle class="progress-ring-fill" id="progressRingFill" cx="24" cy="24" r="21" />
+    </svg>
+    <svg class="top-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <div class="modal lightbox-modal" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Image Lightbox" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="lightbox-content">
+      <button class="modal-close lightbox-close" data-close-modal aria-label="Close gallery">&times;</button>
+      <button class="lightbox-nav prev" id="lightboxPrev" aria-label="Previous image"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg></button>
+      <figure><img id="lightboxImg" src="images/hero-1.jpg" alt=""><figcaption id="lightboxCaption"></figcaption></figure>
+      <button class="lightbox-nav next" id="lightboxNext" aria-label="Next image"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></button>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

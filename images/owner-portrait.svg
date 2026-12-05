@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" width="600" height="720" role="img" aria-label="Founder and Managing Director — M Builders">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF9F6"/>
+      <stop offset="100%" stop-color="#EFECE4"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#C9A255"/>
+      <stop offset="100%" stop-color="#9B732A"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="720" fill="url(#bgGrad)"/>
+  <rect x="28" y="28" width="544" height="664" fill="none" stroke="#D8D1C4" stroke-width="1.5"/>
+  <!-- Architectural Grid Accents -->
+  <line x1="28" y1="580" x2="572" y2="580" stroke="#E2DDD2" stroke-width="1"/>
+  <circle cx="300" cy="245" r="96" fill="#FFFFFF" stroke="#D8D1C4" stroke-width="1.5"/>
+  <!-- Minimalist Architectural Portrait Silhouette -->
+  <circle cx="300" cy="215" r="44" fill="#181818"/>
+  <path d="M214 345c0-47 38-80 86-80s86 33 86 80v28H214v-28z" fill="#181818"/>
+  <!-- Lapel / Tie Gold Architectural Detail -->
+  <polygon points="300,268 286,320 300,348 314,320" fill="url(#goldGrad)"/>
+  <!-- Monogram & Caption -->
+  <text x="300" y="455" text-anchor="middle" font-family="Georgia, serif" font-size="30" font-weight="600" fill="#111111">Founder &amp; Managing Director</text>
+  <text x="300" y="492" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" letter-spacing="4" fill="#946D27">M BUILDERS LLP · EST. 2007</text>
+  <rect x="240" y="518" width="120" height="2" fill="url(#goldGrad)"/>
+  <text x="300" y="625" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" letter-spacing="2" fill="#7E7B74">KOZHIKODE · KERALA</text>
+</svg>
+
