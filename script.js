@@ -11,7 +11,9 @@ document.addEventListener('DOMContentLoaded', () => {
      ------------------------------------------------------------------------ */
   const preloader = document.getElementById('preloader');
   if (preloader) {
-    requestAnimationFrame(() => preloader.classList.add('is-done'));
+    setTimeout(() => {
+      preloader.classList.add('is-done');
+    }, 1000);
   }
 
   /* ------------------------------------------------------------------------
@@ -841,5 +843,58 @@ document.addEventListener('DOMContentLoaded', () => {
         window.openGalleryLightbox(scatterList, idx);
       });
     });
+  }
+
+  /* ------------------------------------------------------------------------
+     17. Radial Corner Share Button (Expands Circular Social Links)
+     ------------------------------------------------------------------------ */
+  const shareFab = document.getElementById('shareFab');
+  const shareToggleBtn = document.getElementById('shareToggleBtn');
+
+  if (shareFab && shareToggleBtn) {
+    function setShareOpen(open) {
+      shareFab.classList.toggle('is-open', open);
+      shareToggleBtn.setAttribute('aria-expanded', String(open));
+      const menu = shareFab.querySelector('.share-radial-menu');
+      if (menu) menu.setAttribute('aria-hidden', String(!open));
+    }
+
+    shareToggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setShareOpen(!shareFab.classList.contains('is-open'));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (shareFab.classList.contains('is-open') && !shareFab.contains(e.target)) {
+        setShareOpen(false);
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && shareFab.classList.contains('is-open')) {
+        setShareOpen(false);
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     18. Floating Architect Peeking Quote Callout Widget
+     ------------------------------------------------------------------------ */
+  const quotePeekWidget = document.getElementById('quotePeekWidget');
+  const quotePeekClose = document.getElementById('quotePeekClose');
+
+  if (quotePeekWidget) {
+    if (sessionStorage.getItem('mbuildPeekDismissed') === '1') {
+      quotePeekWidget.classList.add('is-hidden');
+    }
+
+    if (quotePeekClose) {
+      quotePeekClose.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        quotePeekWidget.classList.add('is-hidden');
+        sessionStorage.setItem('mbuildPeekDismissed', '1');
+      });
+    }
   }
 });
