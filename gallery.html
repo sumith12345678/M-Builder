@@ -30,9 +30,9 @@
           <li class="nav-dropdown">
             <a href="projects.html" class="nav-link nav-dropdown-toggle">Projects <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></a>
             <ul class="dropdown-menu">
-              <li><a href="villas.html">Villa Projects</a></li>
-              <li><a href="projects.html#commercial">Commercial Buildings</a></li>
-              <li><a href="projects.html">All Projects</a></li>
+              <li><a href="ongoing-works.html">Ongoing Works</a></li>
+              <li><a href="projects.html">Delivered Projects</a></li>
+              <li><a href="site-walkthrough-videos.html">Site Walkthrough Videos</a></li>
             </ul>
           </li>
           <li><a href="gallery.html" class="nav-link active">Gallery</a></li>
@@ -56,7 +56,17 @@
       <ul class="mobile-nav-list">
         <li><a href="index.html" class="mobile-nav-link">Home</a></li>
         <li><a href="about.html" class="mobile-nav-link">About Us</a></li>
-        <li><a href="projects.html" class="mobile-nav-link">Projects</a></li>
+        <li class="mobile-nav-group">
+          <button type="button" class="mobile-sub-toggle" aria-label="Toggle Projects submenu" aria-expanded="false">
+            <span>Projects</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <ul class="mobile-sub-list">
+            <li><a href="ongoing-works.html" class="mobile-sub-link">Ongoing Works</a></li>
+            <li><a href="projects.html" class="mobile-sub-link">Delivered Projects</a></li>
+            <li><a href="site-walkthrough-videos.html" class="mobile-sub-link">Site Walkthrough Videos</a></li>
+          </ul>
+        </li>
         <li><a href="gallery.html" class="mobile-nav-link">Gallery</a></li>
         <li><a href="contact.html" class="mobile-nav-link">Contact</a></li>
       </ul>
@@ -208,19 +218,61 @@
             <h2 class="section-title">Architectural Photo Mosaic</h2>
             <p class="gallery-mosaic-subtitle" id="galleryCountLabel">Showing 10 of 10 architectural photographs</p>
           </div>
-          <div class="project-filters" role="group" aria-label="Filter gallery images">
-            <button class="filter-btn active" data-gallery-filter="all">All Photos</button>
-            <button class="filter-btn" data-gallery-filter="villas">Finalised Villas</button>
-            <button class="filter-btn" data-gallery-filter="interiors">Interiors</button>
-            <button class="filter-btn" data-gallery-filter="ongoing">Ongoing Sites</button>
-            <button class="filter-btn" data-gallery-filter="commercial">Commercial</button>
-          </div>
         </div>
 
-        <div class="gallery-bento-stack" id="galleryBentoContainer"></div>
+        <div class="gallery-sidebar-layout">
+          <!-- Left Sidebar: Scalable Vertical Categories (Supports 30+ Categories Cleanly) -->
+          <aside class="gallery-sidebar" id="gallerySidebar" aria-label="Photo Categories">
+            <button type="button" class="gallery-sidebar-mobile-toggle" id="gallerySidebarToggle" aria-expanded="false" aria-controls="gallerySidebarBody">
+              <span>Categories <small id="galleryActiveCatMobile">All Photos</small></span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
 
-        <div class="gallery-load-more-wrap" id="galleryLoadMoreWrap" hidden>
-          <button type="button" class="btn-outline-dark" id="galleryLoadMoreBtn">Load More Photos</button>
+            <div class="gallery-sidebar-body" id="gallerySidebarBody">
+              <div class="gallery-sidebar-head">
+                <strong>Categories</strong>
+                <span class="gallery-cat-badge" id="galleryCatTotal">5</span>
+              </div>
+
+              <div class="gallery-cat-search-wrap">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="search" class="gallery-cat-search" id="galleryCatSearch" placeholder="Search 30+ categories..." aria-label="Search photo categories">
+              </div>
+
+              <div class="gallery-cat-list" id="galleryCategoryList" role="group" aria-label="Filter gallery images">
+                <button type="button" class="gallery-cat-item active" data-gallery-filter="all">
+                  <span class="cat-name">All Photos</span>
+                  <span class="cat-count" data-cat-count="all">10</span>
+                </button>
+                <button type="button" class="gallery-cat-item" data-gallery-filter="villas">
+                  <span class="cat-name">Finalised Villas</span>
+                  <span class="cat-count" data-cat-count="villas">0</span>
+                </button>
+                <button type="button" class="gallery-cat-item" data-gallery-filter="interiors">
+                  <span class="cat-name">Interiors</span>
+                  <span class="cat-count" data-cat-count="interiors">0</span>
+                </button>
+                <button type="button" class="gallery-cat-item" data-gallery-filter="ongoing">
+                  <span class="cat-name">Ongoing Sites</span>
+                  <span class="cat-count" data-cat-count="ongoing">0</span>
+                </button>
+                <button type="button" class="gallery-cat-item" data-gallery-filter="commercial">
+                  <span class="cat-name">Commercial</span>
+                  <span class="cat-count" data-cat-count="commercial">0</span>
+                </button>
+              </div>
+              <p class="gallery-cat-empty" id="galleryCatEmpty" hidden>No matching categories</p>
+            </div>
+          </aside>
+
+          <!-- Right Main Content: Architectural Photo Mosaic -->
+          <div class="gallery-main-pane">
+            <div class="gallery-bento-stack" id="galleryBentoContainer"></div>
+
+            <div class="gallery-load-more-wrap" id="galleryLoadMoreWrap" hidden>
+              <button type="button" class="btn-outline-dark" id="galleryLoadMoreBtn">Load More Photos</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>

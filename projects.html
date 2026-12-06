@@ -30,9 +30,9 @@
           <li class="nav-dropdown">
             <a href="projects.html" class="nav-link nav-dropdown-toggle active">Projects <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></a>
             <ul class="dropdown-menu">
-              <li><a href="villas.html">Villa Projects</a></li>
-              <li><a href="projects.html#commercial">Commercial Buildings</a></li>
-              <li><a href="projects.html">All Projects</a></li>
+              <li><a href="projects.html">Delivered Projects</a></li>
+              <li><a href="ongoing-works.html">Ongoing Works</a></li>
+              <li><a href="site-walkthrough-videos.html">Site Walkthrough Videos</a></li>
             </ul>
           </li>
           <li><a href="gallery.html" class="nav-link">Gallery</a></li>
@@ -56,7 +56,17 @@
       <ul class="mobile-nav-list">
         <li><a href="index.html" class="mobile-nav-link">Home</a></li>
         <li><a href="about.html" class="mobile-nav-link">About Us</a></li>
-        <li><a href="projects.html" class="mobile-nav-link">Projects</a></li>
+        <li class="mobile-nav-group">
+          <button type="button" class="mobile-sub-toggle" aria-label="Toggle Projects submenu" aria-expanded="false">
+            <span>Projects</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <ul class="mobile-sub-list">
+            <li><a href="projects.html" class="mobile-sub-link">Delivered Projects</a></li>
+            <li><a href="ongoing-works.html" class="mobile-sub-link">Ongoing Works</a></li>
+            <li><a href="site-walkthrough-videos.html" class="mobile-sub-link">Site Walkthrough Videos</a></li>
+          </ul>
+        </li>
         <li><a href="gallery.html" class="mobile-nav-link">Gallery</a></li>
         <li><a href="contact.html" class="mobile-nav-link">Contact</a></li>
       </ul>
@@ -98,57 +108,178 @@
       </div>
     </section>
 
-    <section class="section">
+    <section class="section proj3-section">
       <div class="container">
         <div class="projects-header reveal-up">
           <div>
             <span class="section-kicker">Villa Projects</span>
             <h2 class="section-title">Featured Residential Developments</h2>
           </div>
-          <a href="villas.html" class="btn-outline-gold">View All Finalised Villas</a>
+          <a href="villas.html" class="showcase-all-btn">
+            View All Finalised Villas
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
         </div>
 
-        <div class="projects-grid">
-          <article class="project-card reveal-up">
-            <div class="project-media"><img src="images/villa-6.jpg" alt="Exquisite Villas Atholi"><span class="project-tag">2 &amp; 3 BHK · 600–1000 Sq. Ft.</span></div>
-            <div class="project-body">
-              <div class="project-meta">Atholi, Calicut &middot; 20 Villas (5 Cent Each)</div>
-              <h3>Exquisite Villas — Atholi</h3>
-              <p>1 Acre 20 Cent gated villa project featuring 15 units of 2 BHK (600 Sq. Ft.) and 5 units of 3 BHK (1,000 Sq. Ft.).</p>
-              <a href="details.html?id=exquisite-villas-atholi" class="project-link-btn">View Details &amp; Plan <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
-            </div>
+        <div class="proj3-grid" id="projects3Grid">
+          <!-- 01 -->
+          <article class="proj3-card reveal-up">
+            <a href="details.html?id=exquisite-villas-atholi" class="proj3-link">
+              <div class="proj3-media">
+                <img src="images/villa-6.jpg" alt="Exquisite Villas — Atholi" loading="lazy" decoding="async">
+                <span class="proj3-sheen" aria-hidden="true"></span>
+                <span class="proj3-tag">2 &amp; 3 BHK &middot; Gated</span>
+                <span class="proj3-index">01</span>
+                <span class="proj3-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                </span>
+              </div>
+              <div class="proj3-body">
+                <span class="proj3-rule" aria-hidden="true"></span>
+                <div class="proj3-meta">Atholi, Calicut &middot; 20 Villas</div>
+                <h3>Exquisite Villas &mdash; Atholi</h3>
+                <div class="proj3-specs">
+                  <div><strong>2 &amp; 3 BHK</strong><span>Options</span></div>
+                  <div><strong>600–1,000</strong><span>Sq. Ft.</span></div>
+                  <div><strong>5 Cent</strong><span>Per Villa</span></div>
+                </div>
+                <span class="proj3-cta">View Details &amp; Plan <span>&rarr;</span></span>
+              </div>
+            </a>
           </article>
 
-          <article class="project-card reveal-up" style="--delay:0.08s;">
-            <div class="project-media"><img src="images/hero-2.jpg" alt="Cherooppa Villa Project"><span class="project-tag">2 BHK · 550 Sq. Ft.</span></div>
-            <div class="project-body">
-              <div class="project-meta">Cherooppa, Kozhikode &middot; 7 Homes (3.5 Cent Each)</div>
-              <h3>Cherooppa Villa Project</h3>
-              <p>Total 30 cent project with 7 smartly designed 2-bedroom homes featuring sit-out, hall, kitchen, and attached bath.</p>
-              <a href="details.html?id=cherooppa-villa-project" class="project-link-btn">View Details &amp; Plan <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
-            </div>
+          <!-- 02 -->
+          <article class="proj3-card reveal-up" style="--delay:0.06s;">
+            <a href="details.html?id=cherooppa-villa-project" class="proj3-link">
+              <div class="proj3-media">
+                <img src="images/hero-2.jpg" alt="Cherooppa Villa Project" loading="lazy" decoding="async">
+                <span class="proj3-sheen" aria-hidden="true"></span>
+                <span class="proj3-tag">2 BHK &middot; Compact</span>
+                <span class="proj3-index">02</span>
+                <span class="proj3-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                </span>
+              </div>
+              <div class="proj3-body">
+                <span class="proj3-rule" aria-hidden="true"></span>
+                <div class="proj3-meta">Cherooppa, Kozhikode &middot; 7 Homes</div>
+                <h3>Cherooppa Villa Project</h3>
+                <div class="proj3-specs">
+                  <div><strong>2 BHK</strong><span>Smart Plan</span></div>
+                  <div><strong>550</strong><span>Sq. Ft.</span></div>
+                  <div><strong>3.5 Cent</strong><span>Plot Area</span></div>
+                </div>
+                <span class="proj3-cta">View Details &amp; Plan <span>&rarr;</span></span>
+              </div>
+            </a>
           </article>
 
-          <article class="project-card reveal-up">
-            <div class="project-media"><img src="images/hero-1.jpg" alt="The Courtyard Sanctuary"><span class="project-tag">4 BHK · 4,800 Sq. Ft.</span></div>
-            <div class="project-body">
-              <div class="project-meta">Kozhikode, Kerala &middot; 14 Cent Plot</div>
-              <h3>The Courtyard Sanctuary</h3>
-              <p>Luxury modern tropical villa with pure white cantilevered volumes, Burmese teak louvers, and reflecting water court.</p>
-              <a href="details.html?id=courtyard-sanctuary" class="project-link-btn">View Details &amp; Plan <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
-            </div>
+          <!-- 03 -->
+          <article class="proj3-card reveal-up" style="--delay:0.12s;">
+            <a href="details.html?id=courtyard-sanctuary" class="proj3-link">
+              <div class="proj3-media">
+                <img src="images/hero-1.jpg" alt="The Courtyard Sanctuary" loading="lazy" decoding="async">
+                <span class="proj3-sheen" aria-hidden="true"></span>
+                <span class="proj3-tag">4 BHK &middot; Luxury Villa</span>
+                <span class="proj3-index">03</span>
+                <span class="proj3-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                </span>
+              </div>
+              <div class="proj3-body">
+                <span class="proj3-rule" aria-hidden="true"></span>
+                <div class="proj3-meta">Kozhikode, Kerala &middot; 14 Cent</div>
+                <h3>The Courtyard Sanctuary</h3>
+                <div class="proj3-specs">
+                  <div><strong>4 BHK</strong><span>+ Study</span></div>
+                  <div><strong>4,800</strong><span>Sq. Ft.</span></div>
+                  <div><strong>14 Cent</strong><span>Plot Area</span></div>
+                </div>
+                <span class="proj3-cta">View Details &amp; Plan <span>&rarr;</span></span>
+              </div>
+            </a>
           </article>
 
-          <article class="project-card reveal-up" id="commercial" style="--delay:0.08s;">
-            <div class="project-media"><img src="images/project-commercial.jpg" alt="Exquisite Commercial Building"><span class="project-tag">Commercial Building</span></div>
-            <div class="project-body">
-              <div class="project-meta">Calicut Business Corridor &middot; 18,500 Sq. Ft.</div>
-              <h3>Exquisite Commercial Plaza</h3>
-              <p>Pure white contemporary commercial complex with champagne-bronze architectural fins, glazed atrium, and landscaped plaza.</p>
-              <a href="contact.html" class="project-link-btn">Enquire Commercial Build <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
-            </div>
+          <!-- 04 -->
+          <article class="proj3-card reveal-up">
+            <a href="details.html?id=travertine-horizon" class="proj3-link">
+              <div class="proj3-media">
+                <img src="images/hero-4.jpg" alt="Travertine Horizon Residence" loading="lazy" decoding="async">
+                <span class="proj3-sheen" aria-hidden="true"></span>
+                <span class="proj3-tag">5 BHK &middot; Signature</span>
+                <span class="proj3-index">04</span>
+                <span class="proj3-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                </span>
+              </div>
+              <div class="proj3-body">
+                <span class="proj3-rule" aria-hidden="true"></span>
+                <div class="proj3-meta">Calicut Heights &middot; 18 Cent</div>
+                <h3>Travertine Horizon Residence</h3>
+                <div class="proj3-specs">
+                  <div><strong>5 BHK</strong><span>Executive</span></div>
+                  <div><strong>5,400</strong><span>Sq. Ft.</span></div>
+                  <div><strong>18 Cent</strong><span>Plot Area</span></div>
+                </div>
+                <span class="proj3-cta">View Details &amp; Plan <span>&rarr;</span></span>
+              </div>
+            </a>
+          </article>
+
+          <!-- 05 -->
+          <article class="proj3-card reveal-up" style="--delay:0.06s;">
+            <a href="details.html?id=malabar-courtyard-villa" class="proj3-link">
+              <div class="proj3-media">
+                <img src="images/villa-5.jpg" alt="Malabar Heritage Courtyard Villa" loading="lazy" decoding="async">
+                <span class="proj3-sheen" aria-hidden="true"></span>
+                <span class="proj3-tag">4 BHK &middot; Tropical Modern</span>
+                <span class="proj3-index">05</span>
+                <span class="proj3-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                </span>
+              </div>
+              <div class="proj3-body">
+                <span class="proj3-rule" aria-hidden="true"></span>
+                <div class="proj3-meta">Perinthalmanna, Kerala &middot; 12 Cent</div>
+                <h3>Malabar Heritage Courtyard Villa</h3>
+                <div class="proj3-specs">
+                  <div><strong>4 BHK</strong><span>Heritage</span></div>
+                  <div><strong>3,650</strong><span>Sq. Ft.</span></div>
+                  <div><strong>12 Cent</strong><span>Plot Area</span></div>
+                </div>
+                <span class="proj3-cta">View Details &amp; Plan <span>&rarr;</span></span>
+              </div>
+            </a>
+          </article>
+
+          <!-- 06 -->
+          <article class="proj3-card reveal-up" id="commercial" style="--delay:0.12s;">
+            <a href="contact.html" class="proj3-link">
+              <div class="proj3-media">
+                <img src="images/project-commercial.jpg" alt="Exquisite Commercial Plaza" loading="lazy" decoding="async">
+                <span class="proj3-sheen" aria-hidden="true"></span>
+                <span class="proj3-tag">Commercial &middot; Calicut</span>
+                <span class="proj3-index">06</span>
+                <span class="proj3-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                </span>
+              </div>
+              <div class="proj3-body">
+                <span class="proj3-rule" aria-hidden="true"></span>
+                <div class="proj3-meta">Calicut Business Corridor</div>
+                <h3>Exquisite Commercial Plaza</h3>
+                <div class="proj3-specs">
+                  <div><strong>Multi-Floor</strong><span>Corporate</span></div>
+                  <div><strong>18,500</strong><span>Sq. Ft.</span></div>
+                  <div><strong>HiLite</strong><span>Corridor</span></div>
+                </div>
+                <span class="proj3-cta">Enquire Commercial Build <span>&rarr;</span></span>
+              </div>
+            </a>
           </article>
         </div>
+
+        <nav class="videos-pagination" id="projectsPagination" aria-label="Projects pagination"></nav>
       </div>
     </section>
   </main>

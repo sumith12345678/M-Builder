@@ -58,7 +58,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const mobileDrawer = document.getElementById('mobileDrawer');
   const mobileCloseBtn = document.getElementById('mobileCloseBtn');
   const mobileDrawerBackdrop = document.getElementById('mobileDrawerBackdrop');
-  const mobileNavLinks = document.querySelectorAll('.mobile-nav-link, .mobile-cta');
+  const mobileNavLinks = document.querySelectorAll('.mobile-nav-link, .mobile-sub-link, .mobile-cta');
+  const mobileSubToggles = document.querySelectorAll('.mobile-sub-toggle');
 
   function toggleMobileDrawer(open) {
     if (!mobileDrawer) return;
@@ -73,6 +74,14 @@ document.addEventListener('DOMContentLoaded', () => {
   if (mobileDrawerBackdrop) mobileDrawerBackdrop.addEventListener('click', () => toggleMobileDrawer(false));
   mobileNavLinks.forEach((link) => {
     link.addEventListener('click', () => toggleMobileDrawer(false));
+  });
+  mobileSubToggles.forEach((toggle) => {
+    toggle.addEventListener('click', () => {
+      const group = toggle.closest('.mobile-nav-group');
+      if (!group) return;
+      const expanded = group.classList.toggle('is-expanded');
+      toggle.setAttribute('aria-expanded', String(expanded));
+    });
   });
 
   /* ------------------------------------------------------------------------
@@ -385,7 +394,13 @@ document.addEventListener('DOMContentLoaded', () => {
      9. Gallery Page (gallery.html) 10-Tile Bento Mosaic (1,000+ Ready) & Filter
      ------------------------------------------------------------------------ */
   const galleryBentoContainer = document.getElementById('galleryBentoContainer');
-  const galleryFilterBtns = document.querySelectorAll('[data-gallery-filter]');
+  const galleryCategoryList = document.getElementById('galleryCategoryList');
+  const galleryCatSearch = document.getElementById('galleryCatSearch');
+  const galleryCatEmpty = document.getElementById('galleryCatEmpty');
+  const galleryCatTotal = document.getElementById('galleryCatTotal');
+  const gallerySidebar = document.getElementById('gallerySidebar');
+  const gallerySidebarToggle = document.getElementById('gallerySidebarToggle');
+  const galleryActiveCatMobile = document.getElementById('galleryActiveCatMobile');
   const galleryCountLabel = document.getElementById('galleryCountLabel');
   const galleryLoadMoreWrap = document.getElementById('galleryLoadMoreWrap');
   const galleryLoadMoreBtn = document.getElementById('galleryLoadMoreBtn');
@@ -395,6 +410,47 @@ document.addEventListener('DOMContentLoaded', () => {
     const BATCH_SIZE = 20; // Renders 2 full 10-tile bento collages per batch for fast 1000+ image scaling
     let activeFilter = 'all';
     let visibleLimit = BATCH_SIZE;
+
+    // Count items per category dynamically and auto-discover any 30+ extra categories from data.gallery
+    const categoryCounts = { all: data.gallery.length };
+    data.gallery.forEach((item) => {
+      const cat = item.category || 'other';
+      categoryCounts[cat] = (categoryCounts[cat] || 0) + 1;
+    });
+
+    if (galleryCategoryList) {
+      const existingCats = new Set(
+        Array.from(galleryCategoryList.querySelectorAll('[data-gallery-filter]')).map(
+          (b) => b.dataset.galleryFilter
+        )
+      );
+
+      Object.keys(categoryCounts).forEach((cat) => {
+        if (!existingCats.has(cat)) {
+          const label = cat
+            .replace(/[-_]+/g, ' ')
+            .replace(/\b\w/g, (ch) => ch.toUpperCase());
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'gallery-cat-item';
+          btn.dataset.galleryFilter = cat;
+          btn.innerHTML = `<span class="cat-name">${label}</span><span class="cat-count" data-cat-count="${cat}">${categoryCounts[cat]}</span>`;
+          galleryCategoryList.appendChild(btn);
+          existingCats.add(cat);
+        }
+      });
+
+      galleryCategoryList.querySelectorAll('[data-cat-count]').forEach((badge) => {
+        const key = badge.dataset.catCount;
+        badge.textContent = String(categoryCounts[key] || 0);
+      });
+
+      if (galleryCatTotal) {
+        galleryCatTotal.textContent = String(existingCats.size);
+      }
+    }
+
+    const galleryFilterBtns = document.querySelectorAll('[data-gallery-filter]');
 
     function createTileMarkup(item, globalIdx) {
       return `
@@ -453,9 +509,39 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.addEventListener('click', () => {
         activeFilter = btn.dataset.galleryFilter || 'all';
         galleryFilterBtns.forEach((b) => b.classList.toggle('active', b === btn));
+        if (galleryActiveCatMobile) {
+          const nameEl = btn.querySelector('.cat-name');
+          galleryActiveCatMobile.textContent = nameEl ? nameEl.textContent : btn.textContent.trim();
+        }
+        if (gallerySidebar && window.innerWidth <= 960) {
+          gallerySidebar.classList.remove('is-mobile-open');
+          if (gallerySidebarToggle) gallerySidebarToggle.setAttribute('aria-expanded', 'false');
+        }
         renderGalleryMosaic(true);
       });
     });
+
+    if (galleryCatSearch && galleryCategoryList) {
+      galleryCatSearch.addEventListener('input', () => {
+        const q = galleryCatSearch.value.trim().toLowerCase();
+        let visibleCount = 0;
+        galleryCategoryList.querySelectorAll('.gallery-cat-item').forEach((itemBtn) => {
+          const label = (itemBtn.querySelector('.cat-name')?.textContent || itemBtn.textContent).toLowerCase();
+          const show = !q || label.includes(q);
+          itemBtn.hidden = !show;
+          if (show) visibleCount += 1;
+        });
+        if (galleryCatEmpty) galleryCatEmpty.hidden = visibleCount > 0;
+      });
+    }
+
+    if (gallerySidebar && gallerySidebarToggle) {
+      gallerySidebarToggle.addEventListener('click', () => {
+        const open = !gallerySidebar.classList.contains('is-mobile-open');
+        gallerySidebar.classList.toggle('is-mobile-open', open);
+        gallerySidebarToggle.setAttribute('aria-expanded', String(open));
+      });
+    }
 
     if (galleryLoadMoreBtn) {
       galleryLoadMoreBtn.addEventListener('click', () => {
@@ -661,51 +747,233 @@ document.addEventListener('DOMContentLoaded', () => {
      12. Ongoing Works Page (ongoing-works.html) Render + Site Video Player
      ------------------------------------------------------------------------ */
   const ongoingGrid = document.getElementById('ongoingGrid');
+  const ongoingPagination = document.getElementById('ongoingPagination');
   const videosGrid = document.getElementById('videosGrid');
 
   if (ongoingGrid && data.ongoingWorks.length) {
-    ongoingGrid.innerHTML = data.ongoingWorks.map((site) => `
-      <article class="ongoing-card">
-        <div class="ongoing-media">
-          <img src="${site.image}" alt="${site.title}">
-          <span class="ongoing-stage-badge">${site.stage}</span>
+    const ONGOING_PER_PAGE = 3; // 3 cards in a row on desktop + sliding numbered pagination
+    let currentOngoingPage = 1;
+    const totalOngoingPages = Math.max(1, Math.ceil(data.ongoingWorks.length / ONGOING_PER_PAGE));
+
+    function renderOngoingPage(scrollToGrid) {
+      const start = (currentOngoingPage - 1) * ONGOING_PER_PAGE;
+      const shown = data.ongoingWorks.slice(start, start + ONGOING_PER_PAGE);
+
+      ongoingGrid.innerHTML = shown.map((site, idx) => {
+        const numStr = String(start + idx + 1).padStart(2, '0');
+        return `
+          <article class="proj3-card">
+            <a href="ongoing_details.html?id=${site.id}" class="proj3-link">
+              <div class="proj3-media">
+                <img src="${site.image}" alt="${site.title}" loading="lazy" decoding="async">
+                <span class="proj3-sheen" aria-hidden="true"></span>
+                <span class="proj3-tag">${site.stage}</span>
+                <span class="proj3-index">${numStr}</span>
+                <span class="proj3-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                </span>
+              </div>
+              <div class="proj3-body">
+                <span class="proj3-rule" aria-hidden="true"></span>
+                <div class="proj3-meta">${site.location} &middot; ${site.expectedHandover}</div>
+                <h3>${site.title}</h3>
+                <div class="proj3-specs">
+                  <div><strong>${site.bedrooms || 'Custom'}</strong><span>Type</span></div>
+                  <div><strong>${site.sqft}</strong><span>Built-Up</span></div>
+                  <div><strong>${site.plot}</strong><span>Plot</span></div>
+                </div>
+                <span class="proj3-cta">View Details &amp; Plan <span>&rarr;</span></span>
+              </div>
+            </a>
+          </article>
+        `;
+      }).join('');
+
+      if (ongoingPagination) {
+        renderSlidingPagination(
+          ongoingPagination,
+          currentOngoingPage,
+          totalOngoingPages,
+          (nextPage) => {
+            currentOngoingPage = nextPage;
+            renderOngoingPage(true);
+          }
+        );
+      }
+
+      if (scrollToGrid) {
+        const sec = ongoingGrid.closest('.proj3-section') || ongoingGrid;
+        sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    renderOngoingPage(false);
+  }
+
+  /* ------------------------------------------------------------------------
+     12B. Ongoing Project Details Page (ongoing_details.html) Dynamic Renderer
+     ------------------------------------------------------------------------ */
+  const ongoingDetailsRoot = document.getElementById('ongoingDetailsRoot');
+  if (ongoingDetailsRoot && data.ongoingWorks.length) {
+    const params = new URLSearchParams(window.location.search);
+    const requestedId = params.get('id');
+    const site = data.ongoingWorks.find((s) => s.id === requestedId) || data.ongoingWorks[0];
+
+    document.title = `${site.title} — M Builders Ongoing Site Details & Plan`;
+    const crumbEl = document.getElementById('ongoingDetailBreadcrumbTitle');
+    const bannerTitleEl = document.getElementById('ongoingDetailBannerTitle');
+    const bannerSubEl = document.getElementById('ongoingDetailBannerSub');
+    if (crumbEl) crumbEl.textContent = site.title;
+    if (bannerTitleEl) bannerTitleEl.textContent = site.title;
+    if (bannerSubEl) bannerSubEl.textContent = `${site.location} · ${site.stage} · ${site.sqft}`;
+
+    const galleryImgs = (site.images && site.images.length) ? site.images : [{ src: site.image, label: site.stage }];
+    const plans = site.floorPlans || [];
+    const highlights = site.highlights || [];
+    let activeFloorIdx = 0;
+
+    ongoingDetailsRoot.innerHTML = `
+      <div class="details-hero-grid">
+        <div>
+          <div class="details-main-photo">
+            <img id="ongoingMainImg" src="${galleryImgs[0].src}" alt="${site.title}">
+            <span class="details-photo-caption" id="ongoingPhotoCaption">${galleryImgs[0].label}</span>
+          </div>
+          <div class="details-thumbs">
+            ${galleryImgs.map((img, i) => `
+              <button class="detail-thumb-btn ${i === 0 ? 'active' : ''}" data-ongoing-thumb="${i}" aria-label="${img.label}">
+                <img src="${img.src}" alt="${img.label}">
+              </button>
+            `).join('')}
+          </div>
         </div>
-        <div class="ongoing-body">
-          <div class="villa-loc">${site.location} &middot; Target: ${site.expectedHandover}</div>
-          <h3>${site.title}</h3>
-          <p style="font-size:0.9rem; color:var(--ink-secondary);">${site.summary}</p>
-          <div class="progress-header">
-            <span>Construction Progress</span>
-            <span>${site.progress}% Complete</span>
+
+        <div class="details-summary-card">
+          <span class="section-kicker">${site.stage}</span>
+          <h2>${site.title}</h2>
+          <p class="villa-loc">${site.location} &middot; Target Handover: ${site.expectedHandover}</p>
+          <p style="color: var(--ink-secondary); font-size: 0.95rem;">${site.fullDesc || site.summary}</p>
+
+          <div class="details-specs-grid">
+            <div class="spec-box"><span>Target Built-Up</span><strong>${site.sqft}</strong></div>
+            <div class="spec-box"><span>Plot Size</span><strong>${site.plot}</strong></div>
+            <div class="spec-box"><span>Configuration</span><strong>${site.bedrooms || 'Custom Residence'}</strong></div>
+            <div class="spec-box"><span>Bathrooms</span><strong>${site.bathrooms || 'Attached Baths'}</strong></div>
+            <div class="spec-box"><span>Floors</span><strong>${site.floors || 'G+1 Residence'}</strong></div>
+            <div class="spec-box"><span>Expected Handover</span><strong>${site.expectedHandover}</strong></div>
           </div>
-          <div class="progress-track">
-            <div class="progress-fill" style="width: ${site.progress}%;"></div>
-          </div>
-          <div class="villa-quick-specs" style="margin-bottom:0;">
-            <div><span>Target Built-Up</span><strong>${site.sqft}</strong></div>
-            <div><span>Plot Area</span><strong>${site.plot}</strong></div>
+
+          <h4 style="font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 12px;">Site Engineering Highlights</h4>
+          <ul class="details-highlights">
+            ${highlights.map((h) => `<li>${h}</li>`).join('')}
+          </ul>
+
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <a href="contact.html" class="btn-solid-dark">Schedule Site Inspection</a>
+            <a href="ongoing-works.html" class="btn-outline-gold">All Ongoing Works</a>
           </div>
         </div>
-      </article>
-    `).join('');
+      </div>
+    `;
+
+    const mainImg = document.getElementById('ongoingMainImg');
+    const mainCap = document.getElementById('ongoingPhotoCaption');
+    const thumbBtns = ongoingDetailsRoot.querySelectorAll('[data-ongoing-thumb]');
+    thumbBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const i = Number(btn.dataset.ongoingThumb || 0);
+        mainImg.src = galleryImgs[i].src;
+        mainCap.textContent = galleryImgs[i].label;
+        thumbBtns.forEach((b) => b.classList.toggle('active', b === btn));
+      });
+    });
+
+    const floorPlanRoot = document.getElementById('ongoingFloorPlanRoot');
+    if (floorPlanRoot && plans.length) {
+      function renderOngoingFloorPlan() {
+        const fp = plans[activeFloorIdx] || plans[0];
+        floorPlanRoot.innerHTML = `
+          <div class="floorplan-tabs">
+            ${plans.map((plan, idx) => `
+              <button class="filter-btn ${idx === activeFloorIdx ? 'active' : ''}" data-ongoing-fp="${idx}">
+                ${plan.level} (${plan.sqft})
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="floorplan-grid">
+            <div class="floorplan-canvas-card">
+              <img src="${fp.image}" alt="${site.title} - ${fp.level}">
+            </div>
+            <div class="room-table-card">
+              <h3>${fp.level}</h3>
+              <span class="room-sqft-badge">Total Floor Area: ${fp.sqft}</span>
+              <ul class="room-dimensions-list">
+                ${fp.rooms.map(([room, dim]) => `
+                  <li><strong>${room}</strong><span>${dim}</span></li>
+                `).join('')}
+              </ul>
+            </div>
+          </div>
+        `;
+
+        floorPlanRoot.querySelectorAll('[data-ongoing-fp]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeFloorIdx = Number(btn.dataset.ongoingFp || 0);
+            renderOngoingFloorPlan();
+          });
+        });
+      }
+      renderOngoingFloorPlan();
+    }
   }
 
   const videoModal = document.getElementById('videoModal');
   const ongoingVideoPlayer = document.getElementById('ongoingVideoPlayer');
+  const ongoingYoutubePlayer = document.getElementById('ongoingYoutubePlayer');
   const videoModalTitle = document.getElementById('videoModalTitle');
   const videoModalMeta = document.getElementById('videoModalMeta');
+  const videoSearchInput = document.getElementById('videoSearchInput');
+  const videosCountLabel = document.getElementById('videosCountLabel');
+  const videosPageMeta = document.getElementById('videosPageMeta');
+  const videosPagination = document.getElementById('videosPagination');
+
+  function extractYoutubeId(video) {
+    if (video.youtubeId) return video.youtubeId;
+    const raw = video.youtubeUrl || video.videoSrc || '';
+    const match = raw.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+    return match ? match[1] : '';
+  }
 
   window.stopOngoingVideoReel = function () {
     if (ongoingVideoPlayer) {
       ongoingVideoPlayer.pause();
+    }
+    if (ongoingYoutubePlayer) {
+      ongoingYoutubePlayer.src = '';
+      ongoingYoutubePlayer.hidden = true;
     }
   };
 
   function startVideoReel(video) {
     if (videoModalTitle) videoModalTitle.textContent = video.title;
     if (videoModalMeta) videoModalMeta.textContent = `${video.stage} · ${video.location}`;
-    if (ongoingVideoPlayer) {
-      ongoingVideoPlayer.poster = video.poster;
+
+    const ytId = extractYoutubeId(video);
+    if (ytId && ongoingYoutubePlayer) {
+      if (ongoingVideoPlayer) {
+        ongoingVideoPlayer.pause();
+        ongoingVideoPlayer.hidden = true;
+      }
+      ongoingYoutubePlayer.src = `https://www.youtube.com/embed/${ytId}?autoplay=1&rel=0`;
+      ongoingYoutubePlayer.hidden = false;
+    } else if (ongoingVideoPlayer) {
+      if (ongoingYoutubePlayer) {
+        ongoingYoutubePlayer.src = '';
+        ongoingYoutubePlayer.hidden = true;
+      }
+      ongoingVideoPlayer.hidden = false;
+      ongoingVideoPlayer.poster = video.poster || 'images/ongoing-1.jpg';
       ongoingVideoPlayer.src = video.videoSrc;
       ongoingVideoPlayer.load();
       ongoingVideoPlayer.play().catch(() => {});
@@ -713,29 +981,189 @@ document.addEventListener('DOMContentLoaded', () => {
     openModal(videoModal);
   }
 
-  if (videosGrid && data.ongoingVideos.length) {
-    videosGrid.innerHTML = data.ongoingVideos.map((vid, idx) => `
-      <button class="video-card" data-video-idx="${idx}">
-        <div class="video-thumb">
-          <img src="${vid.poster}" alt="${vid.title}">
-          <span class="video-play-pill">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><polygon points="8 5 19 12 8 19 8 5"/></svg>
-          </span>
-          <span class="video-duration">${vid.duration}</span>
-        </div>
-        <div class="video-card-body">
-          <span>${vid.stage} &middot; ${vid.location}</span>
-          <h3>${vid.title}</h3>
-        </div>
-      </button>
-    `).join('');
+  /**
+   * Build shared 3-number sliding pagination controls into any container.
+   */
+  function renderSlidingPagination(containerEl, currentPage, totalPages, onPageSelect) {
+    if (!containerEl) return;
+    if (totalPages < 1) {
+      containerEl.innerHTML = '';
+      return;
+    }
 
-    videosGrid.querySelectorAll('[data-video-idx]').forEach((btn) => {
+    const end = Math.min(totalPages, Math.max(3, currentPage));
+    const start = Math.max(1, end - 2);
+    const pages = [];
+    for (let i = start; i <= end; i += 1) pages.push(i);
+
+    const pagesHtml = pages.map((num) =>
+      `<button type="button" class="page-btn ${num === currentPage ? 'is-active' : ''}" data-page-num="${num}" ${num === currentPage ? 'aria-current="page"' : ''}>${num}</button>`
+    ).join('');
+
+    containerEl.innerHTML = `
+      <button type="button" class="page-btn page-nav-btn" data-page-nav="prev" ${currentPage <= 1 ? 'disabled' : ''}>
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+        Prev
+      </button>
+      ${pagesHtml}
+      <button type="button" class="page-btn page-nav-btn" data-page-nav="next" ${currentPage >= totalPages ? 'disabled' : ''}>
+        Next
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    `;
+
+    containerEl.querySelectorAll('[data-page-num]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const vid = data.ongoingVideos[Number(btn.dataset.videoIdx || 0)];
-        if (vid) startVideoReel(vid);
+        const target = Number(btn.dataset.pageNum || 1);
+        if (target !== currentPage) onPageSelect(target);
       });
     });
+
+    const prevBtn = containerEl.querySelector('[data-page-nav="prev"]');
+    const nextBtn = containerEl.querySelector('[data-page-nav="next"]');
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        if (currentPage > 1) onPageSelect(currentPage - 1);
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        if (currentPage < totalPages) onPageSelect(currentPage + 1);
+      });
+    }
+  }
+
+  if (videosGrid && data.ongoingVideos.length) {
+    const VIDEOS_PER_PAGE = 6; // 6 cards (2x3 rows) per page cleanly scales for 50+ videos
+    let videoSearchTerm = '';
+    let currentPage = 1;
+
+    function renderVideosPage(scrollToGrid) {
+      const filtered = data.ongoingVideos.filter((vid) => {
+        const text = `${vid.title} ${vid.location} ${vid.stage}`.toLowerCase();
+        return !videoSearchTerm || text.includes(videoSearchTerm);
+      });
+
+      const totalPages = Math.max(1, Math.ceil(filtered.length / VIDEOS_PER_PAGE));
+      if (currentPage > totalPages) currentPage = totalPages;
+
+      const startIdx = (currentPage - 1) * VIDEOS_PER_PAGE;
+      const shown = filtered.slice(startIdx, startIdx + VIDEOS_PER_PAGE);
+
+      if (!shown.length) {
+        videosGrid.innerHTML = `<div class="videos-empty-msg">No matching walkthrough reels found. Try another keyword.</div>`;
+      } else {
+        videosGrid.innerHTML = shown.map((vid, idx) => {
+          const ytId = extractYoutubeId(vid);
+          const posterSrc = vid.poster || (ytId ? `https://img.youtube.com/vi/${ytId}/hqdefault.jpg` : 'images/ongoing-1.jpg');
+          return `
+            <button type="button" class="video-card" data-video-idx="${idx}">
+              <div class="video-thumb">
+                <img src="${posterSrc}" alt="${vid.title}" loading="lazy" decoding="async">
+                <span class="video-card-sheen" aria-hidden="true"></span>
+                <span class="video-stage-pill">${vid.stage}</span>
+                <span class="video-play-pill">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><polygon points="8 5 19 12 8 19 8 5"/></svg>
+                </span>
+                <span class="video-duration">${vid.duration || 'HD Reel'}</span>
+              </div>
+              <div class="video-card-body">
+                <span class="video-card-meta">${vid.location}</span>
+                <h3>${vid.title}</h3>
+                <div class="video-watch-row">
+                  <strong>Watch Walkthrough Reel</strong>
+                  <span>&rarr;</span>
+                </div>
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        videosGrid.querySelectorAll('[data-video-idx]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const vid = shown[Number(btn.dataset.videoIdx || 0)];
+            if (vid) startVideoReel(vid);
+          });
+        });
+      }
+
+      if (videosCountLabel) {
+        const rangeText = filtered.length
+          ? `${startIdx + 1}–${startIdx + shown.length}`
+          : '0';
+        videosCountLabel.textContent = `Showing ${rangeText} of ${filtered.length} site walkthrough reels`;
+      }
+
+      if (videosPageMeta) {
+        videosPageMeta.textContent = `Page ${currentPage} of ${totalPages}`;
+      }
+
+      renderSlidingPagination(
+        videosPagination,
+        currentPage,
+        filtered.length ? totalPages : 0,
+        (nextPage) => {
+          currentPage = nextPage;
+          renderVideosPage(true);
+        }
+      );
+
+      if (scrollToGrid) {
+        const toolbar = document.querySelector('.videos-toolbar');
+        const targetEl = toolbar || videosGrid;
+        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    renderVideosPage(false);
+
+    if (videoSearchInput) {
+      videoSearchInput.addEventListener('input', () => {
+        videoSearchTerm = videoSearchInput.value.trim().toLowerCase();
+        currentPage = 1;
+        renderVideosPage(false);
+      });
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     12C. Projects Page (projects.html) 3-Column Card Pagination
+     ------------------------------------------------------------------------ */
+  const projects3Grid = document.getElementById('projects3Grid');
+  const projectsPagination = document.getElementById('projectsPagination');
+
+  if (projects3Grid && projectsPagination) {
+    const projectCards = Array.from(projects3Grid.querySelectorAll('.proj3-card'));
+    const PROJECTS_PER_PAGE = 3; // 3 cards per row on desktop cleanly paginates across pages
+    let currentProjPage = 1;
+    const totalProjPages = Math.max(1, Math.ceil(projectCards.length / PROJECTS_PER_PAGE));
+
+    function renderProjectsPage(scrollToSection) {
+      const start = (currentProjPage - 1) * PROJECTS_PER_PAGE;
+      const end = start + PROJECTS_PER_PAGE;
+
+      projectCards.forEach((card, idx) => {
+        const visible = idx >= start && idx < end;
+        card.hidden = !visible;
+      });
+
+      renderSlidingPagination(
+        projectsPagination,
+        currentProjPage,
+        totalProjPages,
+        (nextPage) => {
+          currentProjPage = nextPage;
+          renderProjectsPage(true);
+        }
+      );
+
+      if (scrollToSection) {
+        const sec = projects3Grid.closest('.proj3-section') || projects3Grid;
+        sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    renderProjectsPage(false);
   }
 
   /* ------------------------------------------------------------------------

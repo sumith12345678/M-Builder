@@ -325,50 +325,218 @@ window.MBUILD_DATA = {
     {
       id: "cheroopa-upcoming",
       title: "Cheroopa 6-Cent Villa Enclave",
+      badge: "Ongoing Project",
       stage: "Structure & Masonry Stage",
-      progress: 65,
       location: "Cherooppa, Kozhikode",
       sqft: "1,250 Sq. Ft. Each",
       plot: "6 Cent (Two 3-Cent Plots)",
+      plotSize: "6 Cent (Two 3-Cent Plots)",
+      bedrooms: "3 BHK Contemporary",
+      bathrooms: "3 Bathrooms",
+      floors: "2 Floors (G+1)",
+      year: "Handover Q3 2026",
+      priceGuide: "Structure & Masonry",
       expectedHandover: "Q3 2026",
       image: "images/ongoing-1.jpg",
-      summary: "RCC frame and primary masonry completed across the dual villa plots; electrical conduiting and roof waterproofing underway."
+      images: [
+        { src: "images/ongoing-1.jpg", label: "Active Structural & Masonry Work — Cherooppa" },
+        { src: "images/hero-2.jpg", label: "Target Finished Architectural Elevation" },
+        { src: "images/about-villa.jpg", label: "Planned Veranda & Lounge Study" }
+      ],
+      summary: "RCC frame and primary masonry completed across the dual villa plots; electrical conduiting and roof waterproofing underway.",
+      fullDesc: "Located along the peaceful Cherooppa corridor in Kozhikode, this dual 3-cent villa enclave balances independent privacy with cost-efficient modern structural framing. RCC columns, staircase waist slabs, and primary solid block masonry are complete.",
+      highlights: [
+        "Earthquake-resistant Fe-550D RCC framed superstructure completed",
+        "Concealed PVC electrical conduiting & acoustic plumbing sleeves laid",
+        "Sloped storm-monsoon terrace drainage with crystalline waterproofing",
+        "Dual-plot access with individual car porch and bank loan eligibility"
+      ],
+      floorPlans: [
+        {
+          level: "Ground Floor Plan",
+          sqft: "720 Sq. Ft.",
+          image: "images/floor-plan-1.jpg",
+          rooms: [
+            ["Sit-out Porch", "11' 6\" × 6' 0\""],
+            ["Living & Dining Hall", "18' 0\" × 12' 6\""],
+            ["Modular Kitchen & Work Area", "12' 0\" × 9' 0\""],
+            ["Ground Bedroom 01", "11' 6\" × 11' 0\""]
+          ]
+        },
+        {
+          level: "First Floor Plan",
+          sqft: "530 Sq. Ft.",
+          image: "images/floor-plan-2.jpg",
+          rooms: [
+            ["Upper Study Hall", "10' 0\" × 9' 0\""],
+            ["Bedroom 02 (Attached)", "12' 0\" × 11' 0\""],
+            ["Bedroom 03 (Attached)", "11' 6\" × 10' 6\""],
+            ["Open Balcony Terrace", "10' 0\" × 5' 6\""]
+          ]
+        }
+      ]
     },
     {
       id: "hilite-corridor-villa",
       title: "HiLite Corridor Contemporary Villa",
+      badge: "Ongoing Project",
       stage: "Exterior Plastering & Glazing",
-      progress: 82,
       location: "Near HiLite Park, Calicut",
       sqft: "3,900 Sq. Ft.",
       plot: "10 Cent",
+      plotSize: "10 Cent",
+      bedrooms: "4 BHK + Home Office",
+      bathrooms: "4 Bathrooms",
+      floors: "2 Floors (G+1)",
+      year: "Handover Q2 2026",
+      priceGuide: "Plastering & Glazing",
       expectedHandover: "Q2 2026",
       image: "images/ongoing-2.jpg",
-      summary: "Smooth pure white exterior skim coat applied, anodized aluminum window frames fitted, and interior tile laying in progress."
+      images: [
+        { src: "images/ongoing-2.jpg", label: "Exterior Putty & Glazing Fit-Out" },
+        { src: "images/hero-1.jpg", label: "Target Finished Elevation Concept" },
+        { src: "images/hero-3.jpg", label: "Double-Height Living Atrium Study" }
+      ],
+      summary: "Smooth pure white exterior skim coat applied, anodized aluminum window frames fitted, and interior tile laying in progress.",
+      fullDesc: "Positioned minutes from HiLite Business Park in Calicut, this 3,900 sq. ft. bespoke residence features wide cantilevered overhangs, double-height natural daylighting, and weather-shield exterior mineral plaster finishes.",
+      highlights: [
+        "Laser-leveled double-coat sand-cement & polymer exterior plastering",
+        "Architectural-grade anodized sliding glazing frames installed",
+        "Provision for concealed VRV air-conditioning and home automation",
+        "Private central courtyard atrium with natural stack ventilation"
+      ],
+      floorPlans: [
+        {
+          level: "Ground Floor Plan",
+          sqft: "2,250 Sq. Ft.",
+          image: "images/floor-plan-1.jpg",
+          rooms: [
+            ["Double Car Porch & Foyer", "18' 0\" × 14' 0\""],
+            ["Double-Height Formal Living", "20' 0\" × 15' 6\""],
+            ["Dining & Internal Court", "19' 0\" × 14' 0\""],
+            ["Master Bedroom + Walk-in", "16' 6\" × 14' 0\""]
+          ]
+        },
+        {
+          level: "First Floor Plan",
+          sqft: "1,650 Sq. Ft.",
+          image: "images/floor-plan-2.jpg",
+          rooms: [
+            ["Family Lounge & Study", "17' 0\" × 13' 0\""],
+            ["Bedroom Suite 03", "15' 0\" × 13' 6\""],
+            ["Bedroom Suite 04", "15' 0\" × 13' 0\""],
+            ["Landscaped Sky Deck", "20' 0\" × 10' 0\""]
+          ]
+        }
+      ]
     },
     {
       id: "kunnamangalam-courtyard",
       title: "Kunnamangalam Courtyard Home",
+      badge: "Ongoing Project",
       stage: "Superstructure & Slab Casting",
-      progress: 48,
       location: "Kunnamangalam, Calicut",
       sqft: "2,850 Sq. Ft.",
       plot: "8.5 Cent",
+      plotSize: "8.5 Cent",
+      bedrooms: "4 BHK",
+      bathrooms: "4 Bathrooms",
+      floors: "2 Floors (G+1)",
+      year: "Handover Q4 2026",
+      priceGuide: "Slab & Superstructure",
       expectedHandover: "Q4 2026",
       image: "images/ongoing-1.jpg",
-      summary: "First-floor cantilever beam reinforcement inspected and slab cured; courtyard skylight opening framed to architectural spec."
+      images: [
+        { src: "images/ongoing-1.jpg", label: "First-Floor Cantilever Slab & Formwork" },
+        { src: "images/villa-5.jpg", label: "Malabar Laterite & Pitched Roof Target" },
+        { src: "images/hero-4.jpg", label: "Evening Courtyard Ambient Study" }
+      ],
+      summary: "First-floor cantilever beam reinforcement inspected and slab cured; courtyard skylight opening framed to architectural spec.",
+      fullDesc: "Engineered around a cool inward courtyard in Kunnamangalam, this 2,850 sq. ft. home blends traditional tropical shading with bold structural cantilevers. Slab ponding curing and beam reinforcement audits have passed quality checks.",
+      highlights: [
+        "Inspected cantilever roof slab curing & rainwater harvesting piping",
+        "Central skylight stairwell designed for natural daylight harvest",
+        "Locally sourced dressed laterite compound and retaining masonry",
+        "Stage-verified structural checklist shared with homeowner weekly"
+      ],
+      floorPlans: [
+        {
+          level: "Ground Floor Plan",
+          sqft: "1,620 Sq. Ft.",
+          image: "images/floor-plan-1.jpg",
+          rooms: [
+            ["Veranda Sit-out", "16' 0\" × 7' 6\""],
+            ["Central Courtyard Lounge", "19' 0\" × 15' 0\""],
+            ["Kitchen & Pantry", "14' 0\" × 11' 0\""],
+            ["Ground Suites (01 & 02)", "13' 6\" × 12' 6\""]
+          ]
+        },
+        {
+          level: "First Floor Plan",
+          sqft: "1,230 Sq. Ft.",
+          image: "images/floor-plan-2.jpg",
+          rooms: [
+            ["Upper TV Family Area", "14' 0\" × 12' 0\""],
+            ["Bedroom Suite 03", "14' 6\" × 13' 0\""],
+            ["Bedroom Suite 04", "13' 6\" × 12' 0\""],
+            ["Pergola Sit-out Balcony", "15' 0\" × 8' 0\""]
+          ]
+        }
+      ]
     },
     {
       id: "chevayur-duplex",
       title: "Chevayur Modern Duplex Villa",
+      badge: "Ongoing Project",
       stage: "Interior Joinery & Finishing",
-      progress: 90,
       location: "Chevayur, Kozhikode",
       sqft: "3,200 Sq. Ft.",
       plot: "9 Cent",
+      plotSize: "9 Cent",
+      bedrooms: "4 BHK Duplex",
+      bathrooms: "4 Bathrooms",
+      floors: "2 Floors (G+1)",
+      year: "Handover Next Month",
+      priceGuide: "Final Joinery Stage",
       expectedHandover: "Next Month",
       image: "images/ongoing-2.jpg",
-      summary: "Teak louver facade installation complete; final primer coat, modular kitchen hardware, and landscape paving near completion."
+      images: [
+        { src: "images/ongoing-2.jpg", label: "Interior Finishes & Exterior Facade Coat" },
+        { src: "images/villa-6.jpg", label: "Duplex Villa Elevation Finish Preview" },
+        { src: "images/hero-3.jpg", label: "Custom Joinery & Living Space Preview" }
+      ],
+      summary: "Teak louver facade installation complete; final primer coat, modular kitchen hardware, and landscape paving near completion.",
+      fullDesc: "Approaching final key handover next month in Chevayur, this 3,200 sq. ft. duplex residence pairs crisp pure-white exterior planes with treated Burmese teak vertical screens, Italian porcelain flooring, and landscaped interlock driveways.",
+      highlights: [
+        "Seasoned Burmese teak entrance door and exterior screening complete",
+        "Soft-close German modular kitchen cabinets installed and calibrated",
+        "Low-VOC satin exterior weather-coat paint applied across elevations",
+        "Final plumbing pressure tests & smart lock commissioning scheduled"
+      ],
+      floorPlans: [
+        {
+          level: "Ground Floor Plan",
+          sqft: "1,850 Sq. Ft.",
+          image: "images/floor-plan-1.jpg",
+          rooms: [
+            ["Dual Covered Car Porch", "18' 0\" × 15' 0\""],
+            ["Living & Feature Staircase", "21' 0\" × 14' 6\""],
+            ["Dining & Island Kitchen", "20' 0\" × 13' 0\""],
+            ["Master Suite (Ground)", "15' 6\" × 13' 6\""]
+          ]
+        },
+        {
+          level: "First Floor Plan",
+          sqft: "1,350 Sq. Ft.",
+          image: "images/floor-plan-2.jpg",
+          rooms: [
+            ["Upper Lounge & Library", "16' 0\" × 12' 0\""],
+            ["Bedroom Suite 03", "14' 6\" × 13' 0\""],
+            ["Bedroom Suite 04", "14' 0\" × 12' 6\""],
+            ["Front Louver Balcony", "16' 0\" × 7' 0\""]
+          ]
+        }
+      ]
     }
   ],
 
@@ -399,6 +567,186 @@ window.MBUILD_DATA = {
       location: "Kunnamangalam, Calicut",
       poster: "images/villa-5.jpg",
       videoSrc: "videos/ongoing-excavator.mp4"
+    },
+    {
+      id: "vid-4",
+      title: "Chevayur Duplex Villa — Teak Louver & Exterior Putty Coat",
+      duration: "00:22",
+      stage: "Finishing Stage · 90%",
+      location: "Chevayur, Kozhikode",
+      poster: "images/hero-1.jpg",
+      videoSrc: "videos/ongoing-blueprint.mp4"
+    },
+    {
+      id: "vid-5",
+      title: "Atholi Gated Community — Internal Road & Drain Leveling",
+      duration: "00:19",
+      stage: "Infrastructure Stage",
+      location: "Atholi, Calicut",
+      poster: "images/villa-6.jpg",
+      videoSrc: "videos/ongoing-excavator.mp4"
+    },
+    {
+      id: "vid-6",
+      title: "Pantheerankavu Contemporary Home — Cantilever Slab Shuttering",
+      duration: "00:24",
+      stage: "Structural Stage · 60%",
+      location: "Pantheerankavu, Calicut",
+      poster: "images/hero-4.jpg",
+      videoSrc: "videos/ongoing-frames.mp4"
+    },
+    {
+      id: "vid-7",
+      title: "Kovoor Laterite Residence — Plinth Beam Reinforcement Audit",
+      duration: "00:14",
+      stage: "Foundation Stage · 40%",
+      location: "Kovoor, Kozhikode",
+      poster: "images/hero-2.jpg",
+      videoSrc: "videos/ongoing-excavator.mp4"
+    },
+    {
+      id: "vid-8",
+      title: "Thondayad Bypass Villa — Double-Height Atrium Steel Frame",
+      duration: "00:20",
+      stage: "Structural Stage · 70%",
+      location: "Thondayad, Calicut",
+      poster: "images/hero-3.jpg",
+      videoSrc: "videos/ongoing-frames.mp4"
+    },
+    {
+      id: "vid-9",
+      title: "Malaparamba Tropical Villa — Courtyard Water Proofing Check",
+      duration: "00:17",
+      stage: "Finishing Stage · 85%",
+      location: "Malaparamba, Calicut",
+      poster: "images/about-villa.jpg",
+      videoSrc: "videos/ongoing-blueprint.mp4"
+    },
+    {
+      id: "vid-10",
+      title: "Aurum Commercial Plaza — Structural Curtain Glazing Fit-Out",
+      duration: "00:26",
+      stage: "Commercial Facade",
+      location: "Calicut Business Corridor",
+      poster: "images/project-commercial.jpg",
+      videoSrc: "videos/ongoing-frames.mp4"
+    },
+    {
+      id: "vid-11",
+      title: "Perinthalmanna Courtyard Villa — Pitched Clay Tile Roofing",
+      duration: "00:21",
+      stage: "Roofing Stage · 78%",
+      location: "Perinthalmanna, Kerala",
+      poster: "images/villa-5.jpg",
+      videoSrc: "videos/ongoing-frames.mp4"
+    },
+    {
+      id: "vid-12",
+      title: "Medical College Enclave — Soil Compaction & Retaining Wall",
+      duration: "00:15",
+      stage: "Foundation Stage · 35%",
+      location: "Calicut Medical College",
+      poster: "images/ongoing-1.jpg",
+      videoSrc: "videos/ongoing-excavator.mp4"
+    },
+    {
+      id: "vid-13",
+      title: "Beypore Coastal Villa — Marine-Grade Exterior Shield Primer",
+      duration: "00:19",
+      stage: "Finishing Stage · 88%",
+      location: "Beypore, Kozhikode",
+      poster: "images/banner-slide-2.jpg",
+      videoSrc: "videos/ongoing-blueprint.mp4"
+    },
+    {
+      id: "vid-14",
+      title: "Feroke Hillside Plot — Column Footing & Earthing Pit Layout",
+      duration: "00:16",
+      stage: "Foundation Stage · 30%",
+      location: "Feroke, Calicut",
+      poster: "images/banner-slide-3.jpg",
+      videoSrc: "videos/ongoing-excavator.mp4"
+    },
+    {
+      id: "vid-15",
+      title: "Karanthur Luxury Residence — Staircase Waist Slab Concreting",
+      duration: "00:23",
+      stage: "Structural Stage · 55%",
+      location: "Karanthur, Kozhikode",
+      poster: "images/ongoing-2.jpg",
+      videoSrc: "videos/ongoing-frames.mp4"
+    },
+    {
+      id: "vid-16",
+      title: "Kottooli Signature Home — Concealed MEP & False Ceiling Grid",
+      duration: "00:18",
+      stage: "Interior Stage · 80%",
+      location: "Kottooli, Calicut",
+      poster: "images/banner-slide-4.jpg",
+      videoSrc: "videos/ongoing-blueprint.mp4"
+    },
+    {
+      id: "vid-17",
+      title: "Elathur Seaside Villa — Boundary Compound & Pergola Steel",
+      duration: "00:20",
+      stage: "Structural Stage · 68%",
+      location: "Elathur, Kozhikode",
+      poster: "images/hero-1.jpg",
+      videoSrc: "videos/ongoing-frames.mp4"
+    },
+    {
+      id: "vid-18",
+      title: "HiLite Residency Annex — Italian Marble Laying & Lighting Test",
+      duration: "00:25",
+      stage: "Handover Prep · 95%",
+      location: "HiLite Corridor, Calicut",
+      poster: "images/hero-4.jpg",
+      videoSrc: "videos/ongoing-blueprint.mp4"
+    },
+    {
+      id: "vid-19",
+      title: "Mankavu Courtyard Home — Solid Block Masonry & Lintel Beams",
+      duration: "00:18",
+      stage: "Structural Stage · 52%",
+      location: "Mankavu, Kozhikode",
+      poster: "images/ongoing-1.jpg",
+      videoSrc: "videos/ongoing-frames.mp4"
+    },
+    {
+      id: "vid-20",
+      title: "West Hill Bespoke Villa — Teak Pivot Door & Louver Framing",
+      duration: "00:22",
+      stage: "Joinery Stage · 86%",
+      location: "West Hill, Kozhikode",
+      poster: "images/about-villa.jpg",
+      videoSrc: "videos/ongoing-blueprint.mp4"
+    },
+    {
+      id: "vid-21",
+      title: "Koduvally Villa Enclave — Storm Drain & Road Sub-Base Cure",
+      duration: "00:16",
+      stage: "Foundation Stage · 42%",
+      location: "Koduvally, Calicut",
+      poster: "images/villa-6.jpg",
+      videoSrc: "videos/ongoing-excavator.mp4"
+    },
+    {
+      id: "vid-22",
+      title: "Vellimadukunnu Contemporary Residence — Glass Skylight Frame",
+      duration: "00:19",
+      stage: "Finishing Stage · 79%",
+      location: "Vellimadukunnu, Calicut",
+      poster: "images/hero-3.jpg",
+      videoSrc: "videos/ongoing-frames.mp4"
+    },
+    {
+      id: "vid-23",
+      title: "Nallalam Duplex Home — Exterior Pure-White Weather Coat",
+      duration: "00:21",
+      stage: "Handover Prep · 94%",
+      location: "Nallalam, Kozhikode",
+      poster: "images/hero-2.jpg",
+      videoSrc: "videos/ongoing-blueprint.mp4"
     }
   ],
 

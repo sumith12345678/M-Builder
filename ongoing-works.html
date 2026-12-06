@@ -30,9 +30,9 @@
           <li class="nav-dropdown">
             <a href="projects.html" class="nav-link nav-dropdown-toggle">Projects <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></a>
             <ul class="dropdown-menu">
-              <li><a href="villas.html">Villa Projects</a></li>
-              <li><a href="projects.html#commercial">Commercial Buildings</a></li>
-              <li><a href="projects.html">All Projects</a></li>
+              <li><a href="ongoing-works.html">Ongoing Works</a></li>
+              <li><a href="projects.html">Delivered Projects</a></li>
+              <li><a href="site-walkthrough-videos.html">Site Walkthrough Videos</a></li>
             </ul>
           </li>
           <li><a href="gallery.html" class="nav-link active">Gallery</a></li>
@@ -56,7 +56,17 @@
       <ul class="mobile-nav-list">
         <li><a href="index.html" class="mobile-nav-link">Home</a></li>
         <li><a href="about.html" class="mobile-nav-link">About Us</a></li>
-        <li><a href="projects.html" class="mobile-nav-link">Projects</a></li>
+        <li class="mobile-nav-group">
+          <button type="button" class="mobile-sub-toggle" aria-label="Toggle Projects submenu" aria-expanded="false">
+            <span>Projects</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <ul class="mobile-sub-list">
+            <li><a href="ongoing-works.html" class="mobile-sub-link">Ongoing Works</a></li>
+            <li><a href="projects.html" class="mobile-sub-link">Delivered Projects</a></li>
+            <li><a href="site-walkthrough-videos.html" class="mobile-sub-link">Site Walkthrough Videos</a></li>
+          </ul>
+        </li>
         <li><a href="gallery.html" class="mobile-nav-link">Gallery</a></li>
         <li><a href="contact.html" class="mobile-nav-link">Contact</a></li>
       </ul>
@@ -102,34 +112,39 @@
       </div>
     </section>
 
-    <!-- Active Construction Sites Grid -->
-    <section class="section">
+    <!-- Active Construction Sites Grid (3 Cards Per Row + Pagination) -->
+    <section class="section proj3-section">
       <div class="container">
         <div class="section-header reveal-up">
           <span class="section-kicker">Live Construction Updates</span>
           <h2 class="section-title">Active Villa &amp; Residential Sites</h2>
-          <p class="section-lead">Real-time engineering milestones from structural slab casting to exterior pure-white finishing.</p>
         </div>
 
-        <div class="ongoing-grid" id="ongoingGrid"></div>
+        <div class="proj3-grid" id="ongoingGrid"></div>
+
+        <nav class="videos-pagination" id="ongoingPagination" aria-label="Ongoing projects pagination"></nav>
       </div>
     </section>
 
-    <!-- Site Walkthrough Videos Section -->
+    <!-- Dedicated Walkthrough Reels Callout -->
     <section class="section videos-section">
       <div class="container">
-        <div class="projects-header reveal-up">
+        <div class="videos-cta-bar reveal-up" style="margin-top:0;">
           <div>
             <span class="section-kicker">Site Walkthrough Videos</span>
-            <h2 class="section-title">Construction Progress Reels</h2>
-            <p class="section-lead">Click any video reel to launch the interactive construction walkthrough player, or visit our YouTube channel.</p>
+            <h2 class="section-title" style="margin-bottom:6px;">Construction Progress Reels</h2>
+            <span>Watch site inspection videos across Cherooppa, HiLite Corridor, and Kunnamangalam, or visit our YouTube channel.</span>
           </div>
-          <a href="https://www.youtube.com/@Mbuilders-bn9co" target="_blank" rel="noopener noreferrer" class="btn-outline-gold">
-            M Builders YouTube Channel &rarr;
-          </a>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <a href="site-walkthrough-videos.html" class="showcase-all-btn">
+              Site Walkthrough Videos
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a href="https://www.youtube.com/@Mbuilders-bn9co" target="_blank" rel="noopener noreferrer" class="btn-outline-gold">
+              YouTube Channel &rarr;
+            </a>
+          </div>
         </div>
-
-        <div class="videos-grid" id="videosGrid"></div>
       </div>
     </section>
   </main>
