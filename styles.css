@@ -2334,7 +2334,7 @@ ol {
 
 /* Radial Share FAB Above Back-to-Top (Right Corner Slightly Elevated) */
 .share-fab {
-  --share-radius: 112px;
+  --share-radius: 124px;
   position: fixed;
   right: 22px;
   bottom: 84px;
@@ -2453,6 +2453,7 @@ ol {
 .share-radial-item.soc-li { background: #0a66c2; }
 .share-radial-item.soc-yt { background: #e62117; }
 .share-radial-item.soc-wa { background: #1f9d55; }
+.share-radial-item.soc-pin { background: #e60023; }
 
 /* Floating Right-Edge Peeking Architect Callout Widget */
 .quote-peek-widget {
@@ -2465,7 +2466,8 @@ ol {
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
 }
 
-.quote-peek-widget.is-hidden {
+.quote-peek-widget.is-hidden,
+body:has(#shareFab.is-open) .quote-peek-widget {
   opacity: 0;
   pointer-events: none;
   transform: translateX(100%);
@@ -2966,7 +2968,7 @@ ol {
   }
 
   .share-fab {
-    --share-radius: 96px;
+    --share-radius: 108px;
     right: 16px;
     bottom: 78px;
     width: 46px;
@@ -6156,6 +6158,12 @@ ol {
   gap: 14px;
 }
 
+.footer-brand-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+}
+
 .footer-logo-wrap img {
   height: 74px;
   width: auto;
@@ -6163,11 +6171,61 @@ ol {
   display: block;
 }
 
+.footer-brand-titles {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 30px;
+}
+
+.footer-brand-main {
+  font-family: var(--font-display);
+  font-size: 2.05rem;
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: 0.16em;
+  color: #ffffff;
+  text-shadow: 2px 2px 0 rgba(169, 153, 122, 0.38);
+}
+
+.footer-brand-sub {
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.86);
+}
+
 .footer-logo-rule {
+  position: relative;
   display: block;
-  width: 58px;
-  height: 1.5px;
-  background: #a9997a;
+  width: 100%;
+  min-width: 140px;
+  height: 2px;
+  background: rgba(169, 153, 122, 0.26);
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.footer-logo-rule::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -45%;
+  width: 42%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent 0%, #a9997a 55%, #ffffff 100%);
+  animation: footerBrandTrain 2.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+@keyframes footerBrandTrain {
+  0% {
+    left: -45%;
+  }
+  100% {
+    left: 110%;
+  }
 }
 
 .site-footer .footer-social-links {
@@ -7828,3 +7886,100 @@ ol {
     gap: 20px;
   }
 }
+
+/* ==========================================================================
+   Home HQ Equal-Height Second Column Matching Kerala Map Card
+   ========================================================================== */
+.hq-match-grid {
+  align-items: stretch;
+}
+
+.hq-studio-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
+  height: 100%;
+  background: var(--bg-pure);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  padding: clamp(22px, 3vw, 32px);
+  box-shadow: var(--shadow-soft);
+}
+
+.hq-promise-block {
+  padding-bottom: 18px;
+  border-bottom: 1px solid #ece8df;
+}
+
+.hq-promise-block .section-kicker {
+  margin-bottom: 6px;
+}
+
+.hq-promise-block h3 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.55rem, 2.3vw, 1.95rem);
+  font-weight: 600;
+  line-height: 1.22;
+  color: var(--ink-primary);
+  margin-bottom: 10px;
+}
+
+.hq-promise-block p {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+  margin-bottom: 18px;
+}
+
+.hq-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.hq-pillars-grid li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: #faf8f3;
+  border: 1px solid #ece7dc;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.hq-pillars-grid svg {
+  flex-shrink: 0;
+  color: var(--gold-dark);
+}
+
+.hq-compact-cards {
+  margin-top: 0;
+  gap: 12px;
+}
+
+.hq-compact-cards .contact-detail-card {
+  background: #faf9f6;
+  padding: 14px 16px;
+}
+
+.hq-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+@media (max-width: 560px) {
+  .hq-pillars-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
