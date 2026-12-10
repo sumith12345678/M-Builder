@@ -13,6 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="styles.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -21,7 +22,7 @@
     <div class="container header-inner">
       <a href="index.html" class="brand-lockup" aria-label="M Builders Home">
         <span class="logo-crest">
-          <img src="logo/01.png" alt="M Builders Architecture Logo">
+          <img src="logo/01.webp" alt="M Builders Architecture Logo">
         </span>
         <span class="brand-text">
           <span class="brand-name">M BUILDERS</span>
@@ -76,7 +77,7 @@
     <div class="mobile-drawer-panel">
       <div class="mobile-drawer-head">
         <a href="index.html" class="brand-lockup">
-          <span class="logo-crest"><img src="logo/01.png" alt="M Builders Logo"></span>
+          <span class="logo-crest"><img src="logo/01.webp" alt="M Builders Logo"></span>
           <span class="brand-text"><span class="brand-name">M BUILDERS</span><span class="brand-sub">Est. 2007 · Kozhikode</span></span>
         </a>
         <button class="mobile-close-btn" id="mobileCloseBtn" aria-label="Close Menu">&times;</button>
@@ -123,7 +124,7 @@
 
   <main>
     <section class="page-banner has-bg">
-      <div class="page-banner-bg" style="background-image: url('images/about-villa.jpg');"></div>
+      <div class="page-banner-bg" style="background-image: url('images/about-villa.webp');"></div>
       <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <a href="index.html">Home</a> <span>/</span> <span>About Us</span>
@@ -249,7 +250,7 @@
         <div class="about-grid">
           <div class="about-visual reveal-up">
             <div class="about-image-frame">
-              <img src="images/House Buildings/Scene 2-600kb.webp" alt="M Builders Contemporary Gable Residence">
+              <img src="images/about-thumbs/scene-2.webp" alt="M Builders Contemporary Gable Residence">
             </div>
             <div class="about-floating-card">
               <span class="floating-year">STUDIO ETHOS</span>
@@ -274,19 +275,19 @@
               </div>
               <div class="about-tabs-panels">
                 <div class="about-tab-panel active" data-about-panel="heritage">
-                  <div class="panel-thumb"><img src="images/House Buildings/Scene 6-600kb.webp" alt="Heritage of Excellence"></div>
+                  <div class="panel-thumb"><img src="images/about-thumbs/scene-6.webp" alt="Heritage of Excellence" width="720" height="540" loading="lazy" decoding="async"></div>
                   <p>Established in 2007, M Builders has over 17 years of proven execution crafting exceptional living spaces across Kozhikode.</p>
                 </div>
                 <div class="about-tab-panel" data-about-panel="collaborative">
-                  <div class="panel-thumb"><img src="images/House Buildings/Image2-600kb.webp" alt="Collaborative Approach"></div>
+                  <div class="panel-thumb"><img src="images/about-thumbs/image2.webp" alt="Collaborative Approach" width="720" height="540" loading="lazy" decoding="async"></div>
                   <p>We collaborate closely with every homeowner—translating family routines, natural light preferences, and budgets into enduring architecture.</p>
                 </div>
                 <div class="about-tab-panel" data-about-panel="expertise">
-                  <div class="panel-thumb"><img src="images/House Buildings/Scene 41-600kb.webp" alt="Evolving Expertise"></div>
+                  <div class="panel-thumb"><img src="images/about-thumbs/scene-41.webp" alt="Evolving Expertise" width="720" height="540" loading="lazy" decoding="async"></div>
                   <p>From 550 Sq. Ft. smart homes in Cherooppa to 5,400 Sq. Ft. custom estates, we manage site evaluation, CAD planning, and engineering under one roof.</p>
                 </div>
                 <div class="about-tab-panel" data-about-panel="satisfaction">
-                  <div class="panel-thumb"><img src="images/House Buildings/3-600kb.webp" alt="Client Satisfaction"></div>
+                  <div class="panel-thumb"><img src="images/about-thumbs/gable-3.webp" alt="Client Satisfaction" width="720" height="540" loading="lazy" decoding="async"></div>
                   <p>Transparent milestone updates, strict material inspections, and lifelong client trust define every handover.</p>
                 </div>
               </div>
@@ -309,7 +310,7 @@
       <div class="footer-top">
         <a href="index.html" class="footer-logo-wrap" aria-label="M Builders Home">
           <span class="footer-brand-row">
-            <img src="logo/01.png" alt="M Builders Architecture Logo">
+            <img src="logo/01.webp" alt="M Builders Architecture Logo">
             <span class="footer-brand-titles">
               <strong class="footer-brand-main">M BUILDERS</strong>
               <span class="footer-brand-sub">MAMBURAM SAYYID BUILDERS</span>
@@ -402,7 +403,7 @@
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#b88b3a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg>
       </span>
       <span class="quote-peek-dome">
-        <img src="images/architect-peek.png" alt="M Builders Architect holding floor plan" loading="lazy" decoding="async">
+        <img src="images/architect-peek.webp" alt="M Builders Architect holding floor plan" loading="lazy" decoding="async">
       </span>
     </a>
   </div>
@@ -434,7 +435,7 @@
     </div>
   </div>
 
-  <script src="data.js"></script>
-  <script src="script.js"></script>
+  <script src="data.js" defer></script>
+  <script src="script.js" defer></script>
 </body>
 </html>

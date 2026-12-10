@@ -10,12 +10,13 @@
   <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
   <link rel="icon" href="favicon/favicon.ico" sizes="any">
   <link rel="manifest" href="favicon/site.webmanifest">
-  <link rel="preload" as="image" href="images/hero-1.jpg">
+  <link rel="preload" as="image" href="images/hero-1.webp">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
+  <link rel="preload" as="style" href="styles.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -24,7 +25,7 @@
   <div class="preloader" id="preloader" aria-hidden="true">
     <div class="preloader-inner">
       <div class="preloader-logo-badge">
-        <img src="logo/01.png" alt="M Builders Logo">
+        <img src="logo/01.webp" alt="M Builders Logo">
       </div>
       <!-- <div class="preloader-brand">M BUILDERS</div> -->
       <div class="preloader-line"><span></span></div>
@@ -36,7 +37,7 @@
     <div class="container header-inner">
       <a href="index.html" class="brand-lockup" aria-label="M Builders Home">
         <span class="logo-crest">
-          <img src="logo/01.png" alt="M Builders Architecture Logo">
+          <img src="logo/01.webp" alt="M Builders Architecture Logo">
         </span>
         <span class="brand-text">
           <span class="brand-name">M BUILDERS</span>
@@ -92,7 +93,7 @@
     <div class="mobile-drawer-panel">
       <div class="mobile-drawer-head">
         <a href="index.html" class="brand-lockup">
-          <span class="logo-crest"><img src="logo/01.png" alt="M Builders Logo"></span>
+          <span class="logo-crest"><img src="logo/01.webp" alt="M Builders Logo"></span>
           <span class="brand-text"><span class="brand-name">M BUILDERS</span><span class="brand-sub">Est. 2007 · Kozhikode</span></span>
         </a>
         <button class="mobile-close-btn" id="mobileCloseBtn" aria-label="Close Menu">&times;</button>
@@ -163,13 +164,13 @@
           <!-- Slide 01: Every Dream Begins With a Beautiful Home -->
           <article class="hero-slide slant-slide active" data-slide="0">
             <div class="slant-panels-stage" aria-hidden="true">
-              <div class="slant-slot slot-1"><div class="slant-panel"><img src="images/villa-5.jpg" alt=""></div></div>
-              <div class="slant-slot slot-2"><div class="slant-panel"><img src="images/hero-1.jpg" alt=""></div></div>
-              <div class="slant-slot slot-3"><div class="slant-panel"><img src="images/villa-6.jpg" alt=""></div></div>
-              <div class="slant-slot slot-4"><div class="slant-panel"><img src="images/hero-2.jpg" alt=""></div></div>
-              <div class="slant-slot slot-5"><div class="slant-panel"><img src="images/about-villa.jpg" alt=""></div></div>
-              <div class="slant-slot slot-6"><div class="slant-panel"><img src="images/hero-4.jpg" alt=""></div></div>
-              <div class="slant-slot slot-7"><div class="slant-panel"><img src="images/hero-3.jpg" alt=""></div></div>
+              <div class="slant-slot slot-1"><div class="slant-panel"><img src="images/villa-5.webp" alt="" width="600" height="900" decoding="async"></div></div>
+              <div class="slant-slot slot-2"><div class="slant-panel"><img src="images/hero-1.webp" alt="" width="600" height="900" decoding="async"></div></div>
+              <div class="slant-slot slot-3"><div class="slant-panel"><img src="images/villa-6.webp" alt="" width="600" height="900" decoding="async"></div></div>
+              <div class="slant-slot slot-4"><div class="slant-panel"><img src="images/hero-2.webp" alt="" width="600" height="900" fetchpriority="high" decoding="async"></div></div>
+              <div class="slant-slot slot-5"><div class="slant-panel"><img src="images/about-villa.webp" alt="" width="600" height="900" decoding="async"></div></div>
+              <div class="slant-slot slot-6"><div class="slant-panel"><img src="images/hero-4.webp" alt="" width="600" height="900" decoding="async"></div></div>
+              <div class="slant-slot slot-7"><div class="slant-panel"><img src="images/hero-3.webp" alt="" width="600" height="900" decoding="async"></div></div>
             </div>
             <div class="hero-content slant-content container">
               <div class="hero-eyebrow-wrap">
@@ -193,7 +194,7 @@
 
           <!-- Slide 02: Complete Full-Bleed Image (Horizontal Wipe Transition) -->
           <article class="hero-slide full-slide trans-wipe" data-slide="1">
-            <div class="hero-bg" style="background-image: url('images/house.png');"></div>
+            <div class="hero-bg" style="background-image: url('images/hero-slide-2.webp'); background-position: center 48%; inset: 0; transform: scale(1); animation: none;"></div>
             <div class="hero-scrim"></div>
             <div class="hero-content container">
               <div class="hero-eyebrow-wrap">
@@ -217,7 +218,7 @@
 
           <!-- Slide 03: Complete Full-Bleed Image (Vertical Page-Scroll Up Transition) -->
           <article class="hero-slide full-slide trans-scrollup" data-slide="2">
-            <div class="hero-bg" style="background-image: url('images/banner-slide-3.jpg');"></div>
+            <div class="hero-bg" style="background-image: url('images/banner-slide-3.webp');"></div>
             <div class="hero-scrim"></div>
             <div class="hero-content container">
               <div class="hero-eyebrow-wrap">
@@ -241,7 +242,7 @@
 
           <!-- Slide 04: Complete Full-Bleed Image (Diagonal Zoom-Split Transition) -->
           <article class="hero-slide full-slide trans-zoomsplit" data-slide="3">
-            <div class="hero-bg" style="background-image: url('images/banner-slide-4.jpg');"></div>
+            <div class="hero-bg" style="background-image: url('images/banner-slide-4.webp');"></div>
             <div class="hero-scrim"></div>
             <div class="hero-content container">
               <div class="hero-eyebrow-wrap">
@@ -472,7 +473,7 @@
           <article class="showcase-card reveal-up" style="--stagger: 0;">
             <a href="details.html?id=courtyard-sanctuary" class="showcase-card-link" aria-label="Gable Laterite Sanctuary Villa">
               <div class="showcase-media">
-                <img src="images/House Buildings/3-600kb.webp" alt="Gable Laterite Sanctuary Villa — Kozhikode" width="400" height="300" loading="lazy" decoding="async">
+                <img src="images/showcase-thumbs/gable-laterite.webp" alt="Gable Laterite Sanctuary Villa — Kozhikode" width="720" height="540" loading="lazy" decoding="async" fetchpriority="low">
                 <span class="showcase-sheen" aria-hidden="true"></span>
                 <span class="showcase-spotlight" aria-hidden="true"></span>
                 <span class="showcase-corners" aria-hidden="true"></span>
@@ -488,7 +489,7 @@
           <article class="showcase-card reveal-up" style="--stagger: 1;">
             <a href="details.html?id=exquisite-villas-atholi" class="showcase-card-link" aria-label="Louvered Screen Courtyard Villa">
               <div class="showcase-media">
-                <img src="images/House Buildings/Image2-600kb.webp" alt="Louvered Screen Courtyard Villa — Atholi" width="400" height="300" loading="lazy" decoding="async">
+                <img src="images/showcase-thumbs/louvered-court.webp" alt="Louvered Screen Courtyard Villa — Atholi" width="720" height="540" loading="lazy" decoding="async" fetchpriority="low">
                 <span class="showcase-sheen" aria-hidden="true"></span>
                 <span class="showcase-spotlight" aria-hidden="true"></span>
                 <span class="showcase-corners" aria-hidden="true"></span>
@@ -504,7 +505,7 @@
           <article class="showcase-card reveal-up" style="--stagger: 2;">
             <a href="details.html?id=cherooppa-villa-project" class="showcase-card-link" aria-label="Oculus Courtyard Residence">
               <div class="showcase-media">
-                <img src="images/House Buildings/Scene 41-600kb.webp" alt="Oculus Courtyard Residence — Cherooppa" width="400" height="300" loading="lazy" decoding="async">
+                <img src="images/showcase-thumbs/oculus-courtyard.webp" alt="Oculus Courtyard Residence — Cherooppa" width="720" height="540" loading="lazy" decoding="async" fetchpriority="low">
                 <span class="showcase-sheen" aria-hidden="true"></span>
                 <span class="showcase-spotlight" aria-hidden="true"></span>
                 <span class="showcase-corners" aria-hidden="true"></span>
@@ -520,7 +521,7 @@
           <article class="showcase-card reveal-up" style="--stagger: 3;">
             <a href="details.html?id=travertine-horizon" class="showcase-card-link" aria-label="Contemporary Duplex Villa">
               <div class="showcase-media">
-                <img src="images/House Buildings/Scene 5-600kb.webp" alt="Contemporary Duplex Villa — Feroke" width="400" height="300" loading="lazy" decoding="async">
+                <img src="images/showcase-thumbs/minimalist-duplex.webp" alt="Contemporary Duplex Villa — Feroke" width="720" height="540" loading="lazy" decoding="async" fetchpriority="low">
                 <span class="showcase-sheen" aria-hidden="true"></span>
                 <span class="showcase-spotlight" aria-hidden="true"></span>
                 <span class="showcase-corners" aria-hidden="true"></span>
@@ -700,7 +701,7 @@
             </div>
 
             <div class="kerala-map-stage">
-              <img class="kerala-map-svg" src="images/kerala-exact-map.png" alt="Real 14-District Kerala Map showing HiLite Business Park, Kozhikode" decoding="async">
+              <img class="kerala-map-svg" src="images/kerala-exact-map.webp" alt="Real 14-District Kerala Map showing HiLite Business Park, Kozhikode" width="900" height="1200" loading="lazy" decoding="async">
               <div class="kozhikode-pin-anchor" title="M Builders — HiLite Business Park, Kozhikode">
                 <span class="pin-pulse-ring"></span>
                 <span class="pin-pulse-ring ring-2"></span>
@@ -772,7 +773,7 @@
       <div class="footer-top">
         <a href="index.html" class="footer-logo-wrap" aria-label="M Builders Home">
           <span class="footer-brand-row">
-            <img src="logo/01.png" alt="M Builders Architecture Logo">
+            <img src="logo/01.webp" alt="M Builders Architecture Logo">
             <span class="footer-brand-titles">
               <strong class="footer-brand-main">M BUILDERS</strong>
               <span class="footer-brand-sub">MAMBURAM SAYYID BUILDERS</span>
@@ -871,7 +872,7 @@
     <div class="lightbox-content">
       <button class="modal-close lightbox-close" data-close-modal aria-label="Close gallery">&times;</button>
       <button class="lightbox-nav prev" id="lightboxPrev" aria-label="Previous image"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg></button>
-      <figure><img id="lightboxImg" src="images/hero-1.jpg" alt=""><figcaption id="lightboxCaption"></figcaption></figure>
+      <figure><img id="lightboxImg" src="images/hero-1.webp" alt=""><figcaption id="lightboxCaption"></figcaption></figure>
       <button class="lightbox-nav next" id="lightboxNext" aria-label="Next image"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></button>
     </div>
   </div>
@@ -884,7 +885,7 @@
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#b88b3a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg>
       </span>
       <span class="quote-peek-dome">
-        <img src="images/architect-peek.png" alt="M Builders Architect holding floor plan" loading="lazy" decoding="async">
+        <img src="images/architect-peek.webp" alt="M Builders Architect holding floor plan" loading="lazy" decoding="async">
       </span>
     </a>
   </div>
@@ -916,7 +917,7 @@
     </div>
   </div>
 
-  <script src="data.js"></script>
-  <script src="script.js"></script>
+  <script src="data.js" defer></script>
+  <script src="script.js" defer></script>
 </body>
 </html>

@@ -114,7 +114,7 @@ ol {
   background: var(--bg-pure);
   display: grid;
   place-items: center;
-  transition: opacity 0.65s var(--ease-expo), visibility 0.65s var(--ease-expo);
+  transition: opacity 0.38s var(--ease-expo), visibility 0.38s var(--ease-expo);
 }
 
 .preloader.is-done {
@@ -7160,6 +7160,8 @@ body:has(#shareFab.is-open) .quote-peek-widget {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 22px;
   perspective: 1200px;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 340px;
 }
 
 /* Ambient Wave Levitation & Hover Isolation */
@@ -8161,5 +8163,26 @@ body:has(#shareFab.is-open) .quote-peek-widget {
   .hq-pillars-grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* ==========================================================================
+   Global Below-the-Fold Render Containment (No Layout/Visual Changes)
+   ========================================================================== */
+.why-section,
+.packages-section,
+.testimonials-section,
+.proj3-section,
+.gallery-studio-section,
+.site-footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 420px;
+}
+
+.proj3-card,
+.villa-card,
+.video-card,
+.package-card,
+.why-card {
+  contain: layout style;
 }
 

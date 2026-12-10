@@ -7,43 +7,119 @@ document.addEventListener('DOMContentLoaded', () => {
   const data = window.MBUILD_DATA || { villas: [], ongoingWorks: [], ongoingVideos: [], gallery: [] };
 
   /* ------------------------------------------------------------------------
-     1. Preloader Curtain
+     1. Preloader Curtain (Full 1s first visit; snappy transition on internal nav)
      ------------------------------------------------------------------------ */
   const preloader = document.getElementById('preloader');
   if (preloader) {
+    const isRepeatVisit = sessionStorage.getItem('mbuildLoadedOnce') === '1';
+    const delayMs = isRepeatVisit ? 140 : 1000;
     setTimeout(() => {
       preloader.classList.add('is-done');
-    }, 1000);
+      sessionStorage.setItem('mbuildLoadedOnce', '1');
+    }, delayMs);
+
+    window.addEventListener('pageshow', (e) => {
+      if (e.persisted) preloader.classList.add('is-done');
+    });
+  }
+
+  /* Smart Hover/Touch Prefetch for Instant Multi-Page Navigation */
+  const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  if (!conn || (!conn.saveData && conn.effectiveType !== 'slow-2g')) {
+    const prefetchedUrls = new Set();
+    function prefetchHref(rawHref) {
+      if (!rawHref || rawHref.startsWith('#') || /^(?:https?:|mailto:|tel:|javascript:)/i.test(rawHref)) return;
+      const cleanPath = rawHref.split('#')[0];
+      if (!cleanPath || !cleanPath.endsWith('.html') || prefetchedUrls.has(cleanPath)) return;
+      if (cleanPath === window.location.pathname.split('/').pop()) return;
+      prefetchedUrls.add(cleanPath);
+      const link = document.createElement('link');
+      link.rel = 'prefetch';
+      link.as = 'document';
+      link.href = cleanPath;
+      document.head.appendChild(link);
+    }
+
+    document.addEventListener('pointerenter', (e) => {
+      const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (a) prefetchHref(a.getAttribute('href'));
+    }, true);
+
+    document.addEventListener('touchstart', (e) => {
+      const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (a) prefetchHref(a.getAttribute('href'));
+    }, { passive: true, capture: true });
   }
 
   /* ------------------------------------------------------------------------
-     2. Sticky Header & Scroll Progress Ring
+     2. Sticky Header, Scroll Progress Ring & Unified Parallax (Zero Forced Reflow)
      ------------------------------------------------------------------------ */
   const header = document.getElementById('siteHeader');
   const backToTop = document.getElementById('backToTop');
   const progressRingFill = document.getElementById('progressRingFill');
   const circumference = 2 * Math.PI * 21;
+  let cachedDocHeight = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
 
   if (progressRingFill) {
     progressRingFill.style.strokeDasharray = `${circumference}`;
     progressRingFill.style.strokeDashoffset = `${circumference}`;
   }
 
-  function onScroll() {
-    const scrollY = window.scrollY || window.pageYOffset;
+  function refreshDocHeight() {
+    cachedDocHeight = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+  }
+  window.addEventListener('resize', refreshDocHeight, { passive: true });
+  window.addEventListener('load', refreshDocHeight, { passive: true });
+
+  let unifiedScrollTick = false;
+  function updateOnScrollFrame() {
+    unifiedScrollTick = false;
+    const scrollY = window.scrollY || window.pageYOffset || 0;
     if (header) header.classList.toggle('is-scrolled', scrollY > 18);
 
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = docHeight > 0 ? Math.min(scrollY / docHeight, 1) : 0;
-
+    const progress = cachedDocHeight > 0 ? Math.min(scrollY / cachedDocHeight, 1) : 0;
     if (backToTop) backToTop.classList.toggle('is-visible', scrollY > 360);
     if (progressRingFill) {
       progressRingFill.style.strokeDashoffset = `${circumference - progress * circumference}`;
     }
+
+    if (!prefersReducedMotion) {
+      const slider = document.getElementById('heroSlider');
+      if (slider && scrollY < 850) {
+        const activeSlide = slider.querySelector('.hero-slide.active');
+        if (activeSlide) {
+          if (activeSlide.classList.contains('slant-slide')) {
+            activeSlide.querySelectorAll('.slant-slot:nth-child(odd)').forEach((el) => {
+              el.style.transform = `translate3d(0, ${scrollY * -0.10}px, 0)`;
+            });
+            activeSlide.querySelectorAll('.slant-slot:nth-child(even)').forEach((el) => {
+              el.style.transform = `translate3d(0, ${scrollY * 0.12}px, 0)`;
+            });
+          } else {
+            const fullBg = activeSlide.querySelector('.hero-bg');
+            if (fullBg && !fullBg.style.animation.includes('none')) {
+              fullBg.style.transform = `translate3d(0, ${scrollY * 0.22}px, 0) scale(1.04)`;
+            }
+          }
+          const content = activeSlide.querySelector('.hero-content');
+          if (content) content.style.transform = `translate3d(0, ${scrollY * -0.06}px, 0)`;
+        }
+      }
+      const pageBannerBg = document.querySelector('.page-banner-bg');
+      if (pageBannerBg && scrollY < 600) {
+        pageBannerBg.style.transform = `translate3d(0, ${scrollY * 0.2}px, 0) scale(1.04)`;
+      }
+    }
+  }
+
+  function onScroll() {
+    if (unifiedScrollTick) return;
+    unifiedScrollTick = true;
+    requestAnimationFrame(updateOnScrollFrame);
   }
 
   window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  updateOnScrollFrame();
 
   if (backToTop) {
     backToTop.addEventListener('click', () => {
@@ -141,39 +217,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  /* Smooth Page-Scroll Down & Up Parallax on Slanted Hero Panels & Inner Banners */
-  if (!prefersReducedMotion) {
-    let scrollTicking = false;
-    window.addEventListener('scroll', () => {
-      if (scrollTicking) return;
-      scrollTicking = true;
-      requestAnimationFrame(() => {
-        const sy = window.scrollY || 0;
-        if (heroSlider && sy < 850) {
-          const activeSlide = heroSlider.querySelector('.hero-slide.active');
-          if (activeSlide) {
-            if (activeSlide.classList.contains('slant-slide')) {
-              const odds = activeSlide.querySelectorAll('.slant-slot:nth-child(odd)');
-              const evens = activeSlide.querySelectorAll('.slant-slot:nth-child(even)');
-              odds.forEach((el) => { el.style.transform = `translate3d(0, ${sy * -0.10}px, 0)`; });
-              evens.forEach((el) => { el.style.transform = `translate3d(0, ${sy * 0.12}px, 0)`; });
-            } else {
-              const fullBg = activeSlide.querySelector('.hero-bg');
-              if (fullBg) fullBg.style.transform = `translate3d(0, ${sy * 0.22}px, 0) scale(1.04)`;
-            }
-            const content = activeSlide.querySelector('.hero-content');
-            if (content) content.style.transform = `translate3d(0, ${sy * -0.06}px, 0)`;
-          }
-        }
-        const pageBannerBg = document.querySelector('.page-banner-bg');
-        if (pageBannerBg && sy < 600) {
-          pageBannerBg.style.transform = `translate3d(0, ${sy * 0.2}px, 0) scale(1.04)`;
-        }
-        scrollTicking = false;
-      });
-    }, { passive: true });
-  }
-
   function resetSlideAutoplay() {
     if (slideTimer) clearInterval(slideTimer);
     if (!prefersReducedMotion && heroSlides.length) {
@@ -188,22 +231,30 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   if (heroSlider && !prefersReducedMotion) {
+    let heroMoveRaf = 0;
     heroSlider.addEventListener('mousemove', (e) => {
-      if (window.innerWidth < 960) return;
-      const rect = heroSlider.getBoundingClientRect();
-      const xPct = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-      const yPct = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-      const activeImgs = heroSlider.querySelectorAll('.hero-slide.active .slant-panel img');
-      if (activeImgs.length) {
-        activeImgs.forEach((img, idx) => {
-          const dir = idx % 2 === 0 ? 1 : -1;
-          img.style.transform = `skewX(16deg) translateX(calc(-14% + ${xPct * 8 * dir}px))`;
-        });
-      } else {
-        const fullBg = heroSlider.querySelector('.hero-slide.active .hero-bg');
-        if (fullBg) fullBg.style.transform = `translate3d(${xPct * -10}px, ${yPct * -8}px, 0) scale(1.04)`;
-      }
-    });
+      if (window.innerWidth < 960 || heroMoveRaf) return;
+      const clientX = e.clientX;
+      const clientY = e.clientY;
+      heroMoveRaf = requestAnimationFrame(() => {
+        heroMoveRaf = 0;
+        const rect = heroSlider.getBoundingClientRect();
+        const xPct = ((clientX - rect.left) / rect.width - 0.5) * 2;
+        const yPct = ((clientY - rect.top) / rect.height - 0.5) * 2;
+        const activeImgs = heroSlider.querySelectorAll('.hero-slide.active .slant-panel img');
+        if (activeImgs.length) {
+          activeImgs.forEach((img, idx) => {
+            const dir = idx % 2 === 0 ? 1 : -1;
+            img.style.transform = `skewX(16deg) translateX(calc(-14% + ${xPct * 8 * dir}px))`;
+          });
+        } else {
+          const fullBg = heroSlider.querySelector('.hero-slide.active .hero-bg');
+          if (fullBg && !fullBg.style.animation.includes('none')) {
+            fullBg.style.transform = `translate3d(${xPct * -10}px, ${yPct * -8}px, 0) scale(1.04)`;
+          }
+        }
+      });
+    }, { passive: true });
 
     let touchStartX = 0;
     heroSlider.addEventListener('touchstart', (e) => {
@@ -346,11 +397,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const lightboxPrev = document.getElementById('lightboxPrev');
   const lightboxNext = document.getElementById('lightboxNext');
   let activeLightboxList = data.gallery.length ? data.gallery : [
-    { src: 'images/hero-1.jpg', caption: 'Villa Exterior Elevation — Kozhikode' },
-    { src: 'images/about-villa.jpg', caption: 'Minimalist Courtyard & Stone Detailing' },
-    { src: 'images/hero-3.jpg', caption: 'Double-Height Living Atrium' },
-    { src: 'images/hero-4.jpg', caption: 'Twilight Pool Terrace & Timber Pergola' },
-    { src: 'images/project-commercial.jpg', caption: 'Aurum Commercial Plaza — Calicut' }
+    { src: 'images/hero-1.webp', caption: 'Villa Exterior Elevation — Kozhikode' },
+    { src: 'images/about-villa.webp', caption: 'Minimalist Courtyard & Stone Detailing' },
+    { src: 'images/hero-3.webp', caption: 'Double-Height Living Atrium' },
+    { src: 'images/hero-4.webp', caption: 'Twilight Pool Terrace & Timber Pergola' },
+    { src: 'images/project-commercial.webp', caption: 'Aurum Commercial Plaza — Calicut' }
   ];
   let lightboxIndex = 0;
 
@@ -566,7 +617,7 @@ document.addEventListener('DOMContentLoaded', () => {
       villasGrid.innerHTML = list.map((villa) => `
         <article class="villa-card">
           <div class="villa-card-media">
-            <img src="${villa.heroImage}" alt="${villa.title}">
+            <img src="${villa.heroImage}" alt="${villa.title}" loading="lazy" decoding="async">
             <span class="villa-status-pill">${villa.bhk} &middot; ${villa.year}</span>
           </div>
           <div class="villa-card-body">
@@ -645,13 +696,13 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="details-hero-grid">
           <div>
             <div class="details-main-photo">
-              <img id="detailMainImg" src="${v.images[0].src}" alt="${v.title}">
+              <img id="detailMainImg" src="${v.images[0].src}" alt="${v.title}" decoding="async">
               <span class="details-photo-caption" id="detailPhotoCaption">${v.images[0].label}</span>
             </div>
             <div class="details-thumbs">
               ${v.images.map((img, i) => `
                 <button class="detail-thumb-btn ${i === 0 ? 'active' : ''}" data-thumb-idx="${i}" aria-label="${img.label}">
-                  <img src="${img.src}" alt="${img.label}">
+                  <img src="${img.src}" alt="${img.label}" loading="lazy" decoding="async">
                 </button>
               `).join('')}
             </div>
@@ -836,13 +887,13 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="details-hero-grid">
         <div>
           <div class="details-main-photo">
-            <img id="ongoingMainImg" src="${galleryImgs[0].src}" alt="${site.title}">
+            <img id="ongoingMainImg" src="${galleryImgs[0].src}" alt="${site.title}" decoding="async">
             <span class="details-photo-caption" id="ongoingPhotoCaption">${galleryImgs[0].label}</span>
           </div>
           <div class="details-thumbs">
             ${galleryImgs.map((img, i) => `
               <button class="detail-thumb-btn ${i === 0 ? 'active' : ''}" data-ongoing-thumb="${i}" aria-label="${img.label}">
-                <img src="${img.src}" alt="${img.label}">
+                <img src="${img.src}" alt="${img.label}" loading="lazy" decoding="async">
               </button>
             `).join('')}
           </div>
@@ -973,7 +1024,7 @@ document.addEventListener('DOMContentLoaded', () => {
         ongoingYoutubePlayer.hidden = true;
       }
       ongoingVideoPlayer.hidden = false;
-      ongoingVideoPlayer.poster = video.poster || 'images/ongoing-1.jpg';
+      ongoingVideoPlayer.poster = video.poster || 'images/ongoing-1.webp';
       ongoingVideoPlayer.src = video.videoSrc;
       ongoingVideoPlayer.load();
       ongoingVideoPlayer.play().catch(() => {});
@@ -1055,7 +1106,7 @@ document.addEventListener('DOMContentLoaded', () => {
       } else {
         videosGrid.innerHTML = shown.map((vid, idx) => {
           const ytId = extractYoutubeId(vid);
-          const posterSrc = vid.poster || (ytId ? `https://img.youtube.com/vi/${ytId}/hqdefault.jpg` : 'images/ongoing-1.jpg');
+          const posterSrc = vid.poster || (ytId ? `https://img.youtube.com/vi/${ytId}/hqdefault.jpg` : 'images/ongoing-1.webp');
           return `
             <button type="button" class="video-card" data-video-idx="${idx}">
               <div class="video-thumb">
@@ -1231,19 +1282,30 @@ document.addEventListener('DOMContentLoaded', () => {
     const showcaseCards = showcaseGrid.querySelectorAll('.showcase-card');
 
     showcaseCards.forEach((card) => {
+      let tiltRaf = 0;
       card.addEventListener('pointermove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const px = (e.clientX - rect.left) / rect.width;
-        const py = (e.clientY - rect.top) / rect.height;
-        const rx = ((0.5 - py) * 14).toFixed(2);
-        const ry = ((px - 0.5) * 14).toFixed(2);
-        card.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
-        card.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
-        card.style.setProperty('--rx', `${rx}deg`);
-        card.style.setProperty('--ry', `${ry}deg`);
+        if (tiltRaf) return;
+        const cx = e.clientX;
+        const cy = e.clientY;
+        tiltRaf = requestAnimationFrame(() => {
+          tiltRaf = 0;
+          const rect = card.getBoundingClientRect();
+          const px = (cx - rect.left) / rect.width;
+          const py = (cy - rect.top) / rect.height;
+          const rx = ((0.5 - py) * 14).toFixed(2);
+          const ry = ((px - 0.5) * 14).toFixed(2);
+          card.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
+          card.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
+          card.style.setProperty('--rx', `${rx}deg`);
+          card.style.setProperty('--ry', `${ry}deg`);
+        });
       });
 
       card.addEventListener('pointerleave', () => {
+        if (tiltRaf) {
+          cancelAnimationFrame(tiltRaf);
+          tiltRaf = 0;
+        }
         card.style.setProperty('--rx', '0deg');
         card.style.setProperty('--ry', '0deg');
         card.style.setProperty('--mx', '50%');
@@ -1266,7 +1328,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const list = cards.map((btn) => {
         const img = btn.querySelector('img');
         return {
-          src: img ? img.getAttribute('src') : 'images/hero-1.jpg',
+          src: img ? img.getAttribute('src') : 'images/hero-1.webp',
           caption: img ? img.getAttribute('alt') || 'M Builders' : 'M Builders'
         };
       });
