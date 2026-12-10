@@ -1253,22 +1253,28 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ------------------------------------------------------------------------
-     16. Home Scattered Architectural Moodboard Lightbox Trigger
+     16. Home Scattered Architectural & Studio Collage Lightbox Trigger
      ------------------------------------------------------------------------ */
-  const scatterBoard = document.getElementById('scatterBoard');
-  if (scatterBoard && typeof window.openGalleryLightbox === 'function') {
-    const scatterCards = Array.from(scatterBoard.querySelectorAll('.scatter-card'));
-    const scatterList = scatterCards.map((btn) => {
-      const img = btn.querySelector('img');
-      return {
-        src: img ? img.getAttribute('src') : 'images/hero-1.jpg',
-        caption: img ? img.getAttribute('alt') || 'M Builders Residence' : 'M Builders Residence'
-      };
-    });
+  const lightboxBoards = document.querySelectorAll('[data-lightbox-board], #scatterBoard');
+  if (lightboxBoards.length && typeof window.openGalleryLightbox === 'function') {
+    const initializedBoards = new Set();
+    lightboxBoards.forEach((board) => {
+      if (initializedBoards.has(board)) return;
+      initializedBoards.add(board);
 
-    scatterCards.forEach((btn, idx) => {
-      btn.addEventListener('click', () => {
-        window.openGalleryLightbox(scatterList, idx);
+      const cards = Array.from(board.querySelectorAll('.scatter-card'));
+      const list = cards.map((btn) => {
+        const img = btn.querySelector('img');
+        return {
+          src: img ? img.getAttribute('src') : 'images/hero-1.jpg',
+          caption: img ? img.getAttribute('alt') || 'M Builders' : 'M Builders'
+        };
+      });
+
+      cards.forEach((btn, idx) => {
+        btn.addEventListener('click', () => {
+          window.openGalleryLightbox(list, idx);
+        });
       });
     });
   }
