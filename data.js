@@ -761,6 +761,95 @@ window.MBUILD_DATA = {
     { src: "images/ongoing-1.webp", category: "ongoing", caption: "Ongoing Structural Framing — Cherooppa" },
     { src: "images/ongoing-2.webp", category: "ongoing", caption: "Ongoing Exterior Plastering — HiLite Corridor" },
     { src: "images/project-commercial.webp", category: "commercial", caption: "Aurum Commercial Plaza — Calicut" }
+  ],
+
+  businessEvents: [
+    {
+      id: "evt-1",
+      title: "Malabar Villa Design Expo & Client Summit",
+      location: "HiLite Business Park, Calicut",
+      date: "18 Dec 2026",
+      description: "Our flagship year-end architectural exhibition featuring 3D residence walkthroughs, natural laterite & Burma teak finish lounges, and live plot feasibility clinics for families planning 2027 villas.",
+      photos: [
+        "images/office-thumbs/studio-elevation.webp",
+        "images/office-thumbs/fluted-lounge.webp",
+        "images/showcase-thumbs/gable-laterite.webp",
+        "images/office-thumbs/executive-studio.webp",
+        "images/office-thumbs/design-library.webp"
+      ]
+    },
+    {
+      id: "evt-2",
+      title: "Cherooppa Courtyard Sanctuary Key Handover",
+      location: "Cherooppa, Kozhikode",
+      date: "09 Dec 2026",
+      description: "Evening key handover ceremony celebrating three completed 3 BHK courtyard homes delivered after a comprehensive 48-point waterproofing, joinery, and MEP quality audit.",
+      photos: [
+        "images/showcase-thumbs/oculus-courtyard.webp",
+        "images/hero-1.webp",
+        "images/hero-4.webp",
+        "images/hero-3.webp"
+      ]
+    },
+    {
+      id: "evt-3",
+      title: "HiLite Business Corridor Commercial Signing",
+      location: "Calicut Business Corridor, Kozhikode",
+      date: "24 Nov 2026",
+      description: "Formal project launch and partner agreement signing for a 14,500 Sq. Ft. boutique glass-curtain commercial arcade engineered with acoustic double glazing and EV parking.",
+      photos: [
+        "images/project-commercial.webp",
+        "images/office-thumbs/glass-cabins.webp",
+        "images/office-thumbs/arched-facade.webp"
+      ]
+    },
+    {
+      id: "evt-4",
+      title: "Atholi Phase-II Gated Villas Bhumi Puja",
+      location: "Atholi Village, Kozhikode",
+      date: "15 Nov 2026",
+      description: "Morning ground-breaking ceremony launching six compact 2 BHK & 3 BHK contemporary homes amid mature coconut palms, complete with soil verification and paved internal roads.",
+      photos: [
+        "images/villa-6.webp",
+        "images/ongoing-1.webp",
+        "images/showcase-thumbs/louvered-court.webp",
+        "images/floor-plan-1.webp",
+        "images/ongoing-2.webp"
+      ]
+    },
+    {
+      id: "evt-5",
+      title: "NRI Homebuilding & Finance Live Conclave",
+      location: "M Builders Studio, HiLite Business Park",
+      date: "07 Nov 2026",
+      description: "Interactive evening forum connecting Gulf-based Kerala homeowners with structural engineers and banking partners to streamline fixed-budget remote villa tracking.",
+      photos: [
+        "images/banner-slide-3.webp",
+        "images/hero-2.webp"
+      ]
+    },
+    {
+      id: "evt-6",
+      title: "Malaparamba Travertine Courtyard Open House",
+      location: "Malaparamba, Kozhikode",
+      date: "26 Oct 2026",
+      description: "Guided walkthrough of a finished 3,650 Sq. Ft. double-height family sanctuary showcasing passive stack ventilation, splash pool courtyard, and bespoke timber joinery.",
+      photos: [
+        "images/about-villa.webp",
+        "images/showcase-thumbs/minimalist-duplex.webp",
+        "images/office-thumbs/minimalist-finish.webp",
+        "images/banner-slide-4.webp"
+      ]
+    },
+    {
+      id: "evt-7",
+      title: "Perinthalmanna Heritage Residence Handover",
+      location: "Perinthalmanna, Malappuram",
+      date: "25 Jul 2026",
+      description: "Ceremonial handover of a 3,400 Sq. Ft. pitched-roof laterite villa blending traditional nadumuttam warmth with rain-screen overhangs, delivered ahead of schedule.",
+      photos: [
+        "images/villa-5.webp"
+      ]
+    }
   ]
 };
-

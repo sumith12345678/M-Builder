@@ -1218,6 +1218,100 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ------------------------------------------------------------------------
+     12D. Highlights / Events Page (business-events.html) Alternating Timeline
+     ------------------------------------------------------------------------ */
+  const eventsGrid = document.getElementById('eventsGrid');
+  const eventsTotalCount = document.getElementById('eventsTotalCount');
+  const eventModal = document.getElementById('eventModal');
+
+  if (eventsGrid && data.businessEvents && data.businessEvents.length) {
+    const eventsList = data.businessEvents;
+    if (eventsTotalCount) eventsTotalCount.textContent = String(eventsList.length).padStart(2, '0');
+
+    const eventModalMainImg = document.getElementById('eventModalMainImg');
+    const eventModalThumbs = document.getElementById('eventModalThumbs');
+    const eventModalMeta = document.getElementById('eventModalMeta');
+    const eventModalTitle = document.getElementById('eventModalTitle');
+    const eventModalDesc = document.getElementById('eventModalDesc');
+
+    function openEventModal(evt, startIdx) {
+      if (!eventModal) return;
+      const photos = (evt.photos && evt.photos.length) ? evt.photos.slice(0, 5) : ['images/office-thumbs/studio-elevation.webp'];
+      const initial = photos[startIdx] ? startIdx : 0;
+      if (eventModalMainImg) {
+        eventModalMainImg.src = photos[initial];
+        eventModalMainImg.alt = evt.title;
+      }
+      if (eventModalThumbs) {
+        if (photos.length > 1) {
+          eventModalThumbs.innerHTML = photos.map((src, i) => `
+            <button type="button" class="event-modal-thumb ${i === initial ? 'active' : ''}" data-evt-photo="${i}" aria-label="Event photo ${i + 1}">
+              <img src="${src}" alt="${evt.title} photo ${i + 1}" loading="lazy" decoding="async">
+            </button>
+          `).join('');
+          eventModalThumbs.querySelectorAll('[data-evt-photo]').forEach((tBtn) => {
+            tBtn.addEventListener('click', () => {
+              const idx = Number(tBtn.dataset.evtPhoto || 0);
+              if (eventModalMainImg) eventModalMainImg.src = photos[idx];
+              eventModalThumbs.querySelectorAll('.event-modal-thumb').forEach((b) => b.classList.toggle('active', b === tBtn));
+            });
+          });
+        } else {
+          eventModalThumbs.innerHTML = '';
+        }
+      }
+      if (eventModalMeta) {
+        eventModalMeta.innerHTML = `<span>${evt.date}</span><span>&bull;</span><span>${evt.location}</span>`;
+      }
+      if (eventModalTitle) eventModalTitle.textContent = evt.title;
+      if (eventModalDesc) eventModalDesc.textContent = evt.description || '';
+      openModal(eventModal);
+    }
+
+    eventsGrid.innerHTML = eventsList.map((evt, idx) => {
+      const photos = (evt.photos && evt.photos.length) ? evt.photos.slice(0, 5) : ['images/office-thumbs/studio-elevation.webp'];
+      const count = photos.length;
+      const numStr = String(idx + 1).padStart(2, '0');
+      const countLabel = count === 1 ? '1 Photo' : `${count} Photos`;
+      return `
+        <article class="hl-entry" data-index="${numStr}">
+          <div class="hl-collage" data-count="${count}">
+            ${photos.map((src, pIdx) => `
+              <button type="button" class="hl-photo-btn" data-hl-open="${idx}:${pIdx}" aria-label="View ${evt.title} photo ${pIdx + 1}">
+                <img src="${src}" alt="${evt.title} — Photo ${pIdx + 1}" loading="lazy" decoding="async">
+              </button>
+            `).join('')}
+          </div>
+          <div class="hl-details">
+            <div class="hl-meta-top">
+              <span class="hl-date-pill">${evt.date}</span>
+              <span class="hl-count-pill">${countLabel}</span>
+            </div>
+            <div class="hl-location">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>${evt.location}</span>
+            </div>
+            <h3>${evt.title}</h3>
+            <p>${evt.description || ''}</p>
+            <button type="button" class="hl-view-btn" data-hl-open="${idx}:0">
+              View Event Gallery (${countLabel})
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </article>
+      `;
+    }).join('');
+
+    eventsGrid.querySelectorAll('[data-hl-open]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const [eIdx, pIdx] = (btn.dataset.hlOpen || '0:0').split(':').map(Number);
+        const evt = eventsList[eIdx];
+        if (evt) openEventModal(evt, pIdx);
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
      13. Testimonials Carousel
      ------------------------------------------------------------------------ */
   const testimonialsTrack = document.getElementById('testimonialsTrack');
